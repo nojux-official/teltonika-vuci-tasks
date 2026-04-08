@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "build": "vue-cli-service build --target lib --dest dist --mode development --name app src/app.vue",
-    "push": "npx eslint . --fix > /dev/null; npm run build; npx eslint . --fix > /dev/null; npm run build; cd ..; ./install.sh build-app; cd build-app;",
-    "autopush": "while inotifywait -qq -e close_write 'src/app.vue'; do npx eslint . --fix > /dev/null; npm run build; npx eslint . --fix > /dev/null; npm run build; cd ..; ./install.sh build-app; cd build-app; done"
+    "push": "npx eslint . --fix > /dev/null; npm run build; cd ..; ./install.sh build-app; cd build-app;",
+    "autopush": "while inotifywait -qq -e close_write 'src/app.vue'; do npm run build; cd ..; ./install.sh build-app; cd build-app; done"
   },
   "dependencies": {},
   "devDependencies": {
