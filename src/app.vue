@@ -46,7 +46,7 @@
           <a-input v-model="modalValues.name" />
         </a-form-item>
         <a-form-item label="Protocol">
-          <a-select v-model="modalValues.protocol">
+          <a-select v-model="modalValues.proto">
             <a-select-option value="dhcp" default>
               DHCP
             </a-select-option>
@@ -55,20 +55,20 @@
             </a-select-option>
           </a-select>
         </a-form-item>
-        <a-form-item label="Address" v-show="modalValues.protocol=='static'">
+        <a-form-item label="Address" v-show="modalValues.proto=='static'">
           <a-input v-model="modalValues.address" />
         </a-form-item>
-        <a-form-item label="Netmask" v-show="modalValues.protocol=='static'">
+        <a-form-item label="Netmask" v-show="modalValues.proto=='static'">
           <a-input v-model="modalValues.netmask" />
         </a-form-item>
-        <a-form-item label="Gateway" v-show="modalValues.protocol=='static'">
+        <a-form-item label="Gateway" v-show="modalValues.proto=='static'">
           <a-input v-model="modalValues.gateway" />
         </a-form-item>
-        <a-form-item v-for="(item, i) in modalValues.dns" v-show="modalValues.protocol=='static'" :key="i">
+        <a-form-item v-for="(item, i) in modalValues.dns" v-show="modalValues.proto=='static'" :key="i">
           <a-input v-model="modalValues.dns[i]" placeholder="Enter DNS server" />
           <a-button @click="modalValues.dns.splice(i, 1)">Remove</a-button>
         </a-form-item>
-        <a-button v-show="modalValues.protocol=='static'" @click="modalValues.dns.push('')">Add DNS</a-button>
+        <a-button v-show="modalValues.proto=='static'" @click="modalValues.dns.push('')">Add DNS</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -116,7 +116,7 @@ export default {
       const id = this.$uci.add('task-components', 'interface', this.name);
       
       this.$uci.set('task-components', id, 'name', this.name);
-      this.$uci.set('task-components', id, 'protocol', 'dhcp');
+      this.$uci.set('task-components', id, 'proto', 'static');
       
       this.$uci.save().then(() => {
         this.$uci.apply();
@@ -136,14 +136,14 @@ export default {
       
       const id = this.modalValues.key;
       const name = this.modalValues.name;
-      const protocol = this.modalValues.protocol;
+      const proto = this.modalValues.proto;
       const address = this.modalValues.address;
       const netmask = this.modalValues.netmask;
       const gateway = this.modalValues.gateway;
       const dns = this.modalValues.dns;
 
       this.$uci.set('task-components', id, 'name', name);
-      this.$uci.set('task-components', id, 'protocol', protocol);
+      this.$uci.set('task-components', id, 'proto', proto);
       this.$uci.set('task-components', id, 'address', address);
       this.$uci.set('task-components', id, 'netmask', netmask);
       this.$uci.set('task-components', id, 'gateway', gateway);
@@ -170,7 +170,7 @@ export default {
       this.modalValues = {
         key: s['.name'],
         name: s.name || '',
-        protocol: s.protocol || 'dhcp',
+        proto: s.proto || 'static',
         address: s.address || '',
         netmask: s.netmask || '',
         gateway: s.gateway || '',
