@@ -33,7 +33,7 @@
       @ok="handleSave"
       @cancel="handleReject"
     >
-      <vuci-form uci-config="vuci_components_task_form2">
+      <vuci-form uci-config="vuci_components_task_form">
         <vuci-typed-section type="interface" :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
           <vuci-form-item-input :uci-section="slot" label="Interface name" name="name" rules="required"/>
           <vuci-form-item-input :uci-section="slot" label="IP address" name="address" rules="ipaddr"/>
@@ -54,6 +54,7 @@ export default {
     return {
       isModalOpen: false,
       modalValues: {},
+      selectedInterfaceName: null,
       name: '',
       page: 1,
       totalPages: 1
@@ -84,22 +85,43 @@ export default {
     },
   },
   methods: {
-    showModal(s) {
-      this.modalValues = { ...s };
-      this.isModalOpen = true;
+    prepareForm(interfaceName) {
+      
+    },
+
+    async showModal(s) {
+      const interfaceName = s['.name'];
+      
+      this.$uci.state.values['vuci_components_task_form'] = {
+        [interfaceName]: { ...s }
+      };
+
+      return this.$uci.load('vuci_components_task_form').then(() => {
+        this.selectedInterfaceName = interfaceName;
+        this.isModalOpen = true;
+      });
     },
 
     handleSave() {
-      const id = this.modalValues['.name'];
-      this.$uci.set('vuci_components_task', id, 'name', this.modalValues.name);
-      this.$uci.set('vuci_components_task', id, 'address', this.modalValues.address);
-      this.$uci.set('vuci_components_task', id, 'netmask', this.modalValues.netmask);
-      this.$uci.set('vuci_components_task', id, 'gateway', this.modalValues.gateway);
-      this.$uci.set('vuci_components_task', id, 'dns', this.modalValues.dns);
+      const interfaceName = this.selectedInterfaceName;
+      const formData = this.$uci.get('vuci_components_task_form');
+      const editedSection = formData[interfaceName];
+
+      if (!editedSection) {
+        this.$message.error('Form data not found');
+        return;
+      }
+
+      this.$uci.set('vuci_components_task', interfaceName, 'name', editedSection.name);
+      this.$uci.set('vuci_components_task', interfaceName, 'address', editedSection.address);
+      this.$uci.set('vuci_components_task', interfaceName, 'netmask', editedSection.netmask);
+      this.$uci.set('vuci_components_task', interfaceName, 'gateway', editedSection.gateway);
+      this.$uci.set('vuci_components_task', interfaceName, 'dns', editedSection.dns);
 
       this.$uci.save().then(() => {
         return this.$uci.apply();
       }).then(() => {
+        delete this.$uci.state.values['vuci_components_task_form'];
         this.$message.success('Interface updated successfully');
         this.isModalOpen = false;
         return this.reload();
@@ -109,14 +131,33 @@ export default {
     },
 
     handleReject() {
+      delete this.$uci.state.values['vuci_components_task_form'];
       this.isModalOpen = false;
       this.reload();
     },
 
+    handleDelete(id) {
+      this.$confirm({
+        title: 'Are you sure you want to delete this interface?',
+        content: 'This action cannot be undone.',
+        onOk: () => {
+          this.$uci.del('vuci_components_task', id);
+          this.$uci.save().then(() => {
+            return this.$uci.apply();
+          }).then(() => {
+            this.$message.success('Interface deleted successfully');
+            return this.reload();
+          }).catch(err => {
+            this.$message.error('Failed to delete interface: ' + err.message);
+          });
+        }
+      });
+    },
+
     reload() {
-      delete this.$uci.state.values['task-components'];
-      return this.$uci.load('task-components').then(() => {
-        this.$refs.typedSection.load()
+      delete this.$uci.state.values['vuci_components_task'];
+      return this.$uci.load('vuci_components_task').then(() => {
+        this.$refs.typedSection.load();
       });
     },
   }
