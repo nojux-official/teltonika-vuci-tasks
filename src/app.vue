@@ -17,6 +17,11 @@
       <template #netmask="{ s }">
         {{ s.netmask }}
       </template>
+
+      <template #action="{ s }">
+        <a-button size="small" @click="showModal(s)">Edit</a-button>
+      </template>
+      
     </vuci-typed-section>
 
     <div style="display:flex; ">
@@ -42,24 +47,24 @@
         </a-form-item>
         <a-form-item label="Protocol">
           <a-select v-model="editValues.protocol">
+            <a-select-option value="dhcp" default>
+              DHCP
+            </a-select-option>
             <a-select-option value="static">
               Static
             </a-select-option>
-            <a-select-option value="dhcp">
-              DHCP
-            </a-select-option>
           </a-select>
         </a-form-item>
-        <a-form-item label="Address">
+        <a-form-item label="Address" v-show="editValues.protocol=='static'">
           <a-input v-model="editValues.address" />
         </a-form-item>
-        <a-form-item label="Netmask">
+        <a-form-item label="Netmask" v-show="editValues.protocol=='static'">
           <a-input v-model="editValues.netmask" />
         </a-form-item>
-        <a-form-item label="Gateway">
+        <a-form-item label="Gateway" v-show="editValues.protocol=='static'">
           <a-input v-model="editValues.gateway" />
         </a-form-item>
-        <a-form-item label="DNS">
+        <a-form-item label="DNS" v-show="editValues.protocol=='static'">
           <a-input v-model="editValues.dns" />
         </a-form-item>
       </a-form>
@@ -96,6 +101,7 @@ export default {
         },
         {
           name: 'action',
+          label: 'Actions',
           width: 200
         }
       ]
@@ -108,25 +114,17 @@ export default {
       const id = this.$uci.add('task-components', 'interface', this.name);
       
       this.$uci.set('task-components', id, 'name', this.name);
-      this.$uci.set('task-components', id, 'protocol', 'static');
+      this.$uci.set('task-components', id, 'protocol', 'dhcp');
       
       this.$uci.save().then(() => {
         this.$uci.apply();
         this.$message.success('Interface created successfully');
-
-        this.editValues = {
-          key: id,
-          name: this.name,
-          protocol: 'static',
-          address: '',
-          netmask: '',
-          gateway: '',
-          dns: ''
-        };
         this.name = '';
-
-        this.reload()
-        this.showModal();
+        
+        return this.reload();
+      }).then(() => {
+        const s = this.$uci.get('task-components', id);
+        this.showModal(s);
       }).catch(err => {
         this.$message.error('Failed to create interface: ' + err.message);
       });
@@ -160,7 +158,15 @@ export default {
     },
 
     showModal(s) {
-      this.reload();
+      this.editValues = {
+        key: s['.name'],
+        name: s.name || '',
+        protocol: s.protocol || 'dhcp',
+        address: s.address || '',
+        netmask: s.netmask || '',
+        gateway: s.gateway || '',
+        dns: s.dns || ''
+      };
       this.showEditModal = true;
     },
 
