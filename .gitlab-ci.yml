@@ -1,0 +1,22 @@
+image: node:22.22.0
+
+stages:
+  - lint
+  - build
+
+cache:
+  paths:
+    - node_modules/
+
+lint:
+  stage: lint
+  allow_failure: true
+  script:
+    - npm ci
+    - npx eslint . --max-warnings 0
+
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
