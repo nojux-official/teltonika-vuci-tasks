@@ -36,17 +36,17 @@
     </div>
 
     <a-modal
-      v-model="showEditModal"
-      :title="'Edit ' + editValues.name"
+      v-model="isModalOpen"
+      :title="'Edit ' + modalValues.name"
       @ok="handleSave"
       @cancel="handleReject"
     >
       <a-form>
         <a-form-item label="Interface name">
-          <a-input v-model="editValues.name" />
+          <a-input v-model="modalValues.name" />
         </a-form-item>
         <a-form-item label="Protocol">
-          <a-select v-model="editValues.protocol">
+          <a-select v-model="modalValues.protocol">
             <a-select-option value="dhcp" default>
               DHCP
             </a-select-option>
@@ -55,17 +55,17 @@
             </a-select-option>
           </a-select>
         </a-form-item>
-        <a-form-item label="Address" v-show="editValues.protocol=='static'">
-          <a-input v-model="editValues.address" />
+        <a-form-item label="Address" v-show="modalValues.protocol=='static'">
+          <a-input v-model="modalValues.address" />
         </a-form-item>
-        <a-form-item label="Netmask" v-show="editValues.protocol=='static'">
-          <a-input v-model="editValues.netmask" />
+        <a-form-item label="Netmask" v-show="modalValues.protocol=='static'">
+          <a-input v-model="modalValues.netmask" />
         </a-form-item>
-        <a-form-item label="Gateway" v-show="editValues.protocol=='static'">
-          <a-input v-model="editValues.gateway" />
+        <a-form-item label="Gateway" v-show="modalValues.protocol=='static'">
+          <a-input v-model="modalValues.gateway" />
         </a-form-item>
-        <a-form-item label="DNS" v-show="editValues.protocol=='static'">
-          <a-input v-model="editValues.dns" />
+        <a-form-item label="DNS" v-show="modalValues.protocol=='static'">
+          <a-input v-model="modalValues.dns" />
         </a-form-item>
       </a-form>
     </a-modal>
@@ -76,8 +76,8 @@
 export default {
   data() {
     return {
-      showEditModal: false,
-      editValues: {},
+      isModalOpen: false,
+      modalValues: {},
       name: '',
       page: 1,
       totalPages: 1
@@ -132,13 +132,13 @@ export default {
 
     handleSave() {
       
-      const id = this.editValues.key;
-      const name = this.editValues.name;
-      const protocol = this.editValues.protocol;
-      const address = this.editValues.address;
-      const netmask = this.editValues.netmask;
-      const gateway = this.editValues.gateway;
-      const dns = this.editValues.dns;
+      const id = this.modalValues.key;
+      const name = this.modalValues.name;
+      const protocol = this.modalValues.protocol;
+      const address = this.modalValues.address;
+      const netmask = this.modalValues.netmask;
+      const gateway = this.modalValues.gateway;
+      const dns = this.modalValues.dns;
 
       this.$uci.set('task-components', id, 'name', name);
       this.$uci.set('task-components', id, 'protocol', protocol);
@@ -149,7 +149,7 @@ export default {
 
       this.$uci.save().then(() => {
         this.$uci.apply();
-        this.showEditModal = false;
+        this.isModalOpen = false;
         this.$message.success('Interface updated successfully');
         return this.reload();
       }).catch(err => {
@@ -158,7 +158,7 @@ export default {
     },
 
     showModal(s) {
-      this.editValues = {
+      this.modalValues = {
         key: s['.name'],
         name: s.name || '',
         protocol: s.protocol || 'dhcp',
@@ -167,16 +167,16 @@ export default {
         gateway: s.gateway || '',
         dns: s.dns || ''
       };
-      this.showEditModal = true;
+      this.isModalOpen = true;
     },
 
     hideModal() {
       this.reload();
-      this.showEditModal = false;
+      this.isModalOpen = false;
     },
 
     handleReject() {
-      this.showEditModal = false;
+      this.isModalOpen = false;
       this.reload();
     },
 
