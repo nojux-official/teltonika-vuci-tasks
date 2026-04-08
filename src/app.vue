@@ -64,9 +64,11 @@
         <a-form-item label="Gateway" v-show="modalValues.protocol=='static'">
           <a-input v-model="modalValues.gateway" />
         </a-form-item>
-        <a-form-item label="DNS" v-show="modalValues.protocol=='static'">
-          <a-input v-model="modalValues.dns" />
+        <a-form-item v-for="(item, i) in modalValues.dns" v-show="modalValues.protocol=='static'" :key="i">
+          <a-input v-model="modalValues.dns[i]" placeholder="Enter DNS server" />
+          <a-button @click="modalValues.dns.splice(i, 1)">Remove</a-button>
         </a-form-item>
+        <a-button v-show="modalValues.protocol=='static'" @click="modalValues.dns.push('')">Add DNS</a-button>
       </a-form>
     </a-modal>
   </div>
@@ -158,6 +160,13 @@ export default {
     },
 
     showModal(s) {
+      let dnsArray = [];
+      if (Array.isArray(s.dns)) {
+        dnsArray = s.dns;
+      } else if (s.dns) {
+        dnsArray = [s.dns];
+      }
+      
       this.modalValues = {
         key: s['.name'],
         name: s.name || '',
@@ -165,7 +174,7 @@ export default {
         address: s.address || '',
         netmask: s.netmask || '',
         gateway: s.gateway || '',
-        dns: s.dns || ''
+        dns: dnsArray
       };
       this.isModalOpen = true;
     },
