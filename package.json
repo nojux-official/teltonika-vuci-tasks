@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "vue-cli-service build --target lib --dest dist --name app src/app.vue"
+    "build": "vue-cli-service build --target lib --dest dist --name app src/app.vue",
+    "push": "npx eslint . --fix > /dev/null; npm run build; npx eslint . --fix > /dev/null; npm run build; cd ..; ./install.sh build-app; cd build-app;"
   },
   "dependencies": {},
   "devDependencies": {
