@@ -30,8 +30,7 @@
     <a-modal
       v-model="isModalOpen"
       :title="'Edit ' + (modalValues.name || '')"
-      @ok="handleSave"
-      @cancel="handleReject"
+      :footer="null"
     >
       <vuci-form v-if="isModalOpen" :key="selectedInterfaceName" uci-config="vuci_components_task_form">
         <vuci-typed-section type="interface" :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
