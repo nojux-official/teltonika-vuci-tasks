@@ -1,0 +1,11 @@
+{
+    "examples": {
+        "title": "Examples",
+        "index": 90
+    },
+    "examples/components": {
+        "title": "Components",
+        "view": "build-app",
+        "index": 10
+    }
+}
