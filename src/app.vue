@@ -105,16 +105,17 @@ export default {
     handleCreate() {
       if (!this.name) return;
       
-      const sid = this.$uci.add('task-components', 'interface', this.name);
+      const id = this.$uci.add('task-components', 'interface', this.name);
       
-      this.$uci.set('task-components', sid, 'name', this.name);
-      this.$uci.set('task-components', sid, 'protocol', 'static');
+      this.$uci.set('task-components', id, 'name', this.name);
+      this.$uci.set('task-components', id, 'protocol', 'static');
       
       this.$uci.save().then(() => {
         this.$uci.apply();
         this.$message.success('Interface created successfully');
 
         this.editValues = {
+          key: id,
           name: this.name,
           protocol: 'static',
           address: '',
@@ -132,29 +133,30 @@ export default {
     },
 
     handleSave() {
-      const { name, protocol, address, netmask, gateway, dns } = this.editValues;
-      const sid = this.editValues.key;
+      
+      const id = this.editValues.key;
+      const name = this.editValues.name;
+      const protocol = this.editValues.protocol;
+      const address = this.editValues.address;
+      const netmask = this.editValues.netmask;
+      const gateway = this.editValues.gateway;
+      const dns = this.editValues.dns;
 
-      this.$uci.set('task-components', sid, 'name', name);
-      this.$uci.set('task-components', sid, 'protocol', protocol);
-      this.$uci.set('task-components', sid, 'address', address);
-      this.$uci.set('task-components', sid, 'netmask', netmask);
-      this.$uci.set('task-components', sid, 'gateway', gateway);
-      this.$uci.set('task-components', sid, 'dns', dns);
+      this.$uci.set('task-components', id, 'name', name);
+      this.$uci.set('task-components', id, 'protocol', protocol);
+      this.$uci.set('task-components', id, 'address', address);
+      this.$uci.set('task-components', id, 'netmask', netmask);
+      this.$uci.set('task-components', id, 'gateway', gateway);
+      this.$uci.set('task-components', id, 'dns', dns);
 
       this.$uci.save().then(() => {
-         this.$uci.apply();
-      
+        this.$uci.apply();
         this.showEditModal = false;
         this.$message.success('Interface updated successfully');
         return this.reload();
-
-
-
       }).catch(err => {
         this.$message.error('Failed to update interface: ' + err.message);
       });
-
     },
 
     showModal(s) {
