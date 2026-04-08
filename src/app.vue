@@ -20,6 +20,7 @@
 
       <template #action="{ s }">
         <a-button size="small" @click="showModal(s)">Edit</a-button>
+        <a-button size="small" danger @click="handleDelete(s['.name'])">Delete</a-button>
       </template>
       
     </vuci-typed-section>
@@ -156,6 +157,24 @@ export default {
         return this.reload();
       }).catch(err => {
         this.$message.error('Failed to update interface: ' + err.message);
+      });
+    },
+
+    handleDelete(id) {
+      this.$confirm({
+        title: 'Are you sure you want to delete this interface?',
+        content: 'This action cannot be undone.',
+        onOk: () => {
+          this.$uci.del('task-components', id);
+          this.$uci.save().then(() => {
+            return this.$uci.apply();
+          }).then(() => {
+            this.$message.success('Interface deleted successfully');
+            return this.reload();
+          }).catch(err => {
+            this.$message.error('Failed to delete interface: ' + err.message);
+          });
+        }
       });
     },
 
