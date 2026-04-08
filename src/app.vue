@@ -33,7 +33,7 @@
       @ok="handleSave"
       @cancel="handleReject"
     >
-      <vuci-form uci-config="vuci_components_task_form">
+      <vuci-form v-if="isModalOpen" :key="selectedInterfaceName" uci-config="vuci_components_task_form">
         <vuci-typed-section type="interface" :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
           <vuci-form-item-input :uci-section="slot" label="Interface name" name="name" rules="required"/>
           <vuci-form-item-input :uci-section="slot" label="IP address" name="address" rules="ipaddr"/>
@@ -85,12 +85,10 @@ export default {
     },
   },
   methods: {
-    prepareForm(interfaceName) {
-      
-    },
-
     async showModal(s) {
       const interfaceName = s['.name'];
+      
+      delete this.$uci.state.values['vuci_components_task_form'];
       
       this.$uci.state.values['vuci_components_task_form'] = {
         [interfaceName]: { ...s }
