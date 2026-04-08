@@ -1,0 +1,5 @@
+# /etc/config/task-components
+config interface lan
+    option name 'lan'
+    option address '192.168.1.1'
+    option netmask '255.255.255.0'
