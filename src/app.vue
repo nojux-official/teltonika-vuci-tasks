@@ -42,6 +42,7 @@
       return {
         isModalOpen: false,
         selectedInterfaceName: null,
+        newInterfaceName: '',
         configuration: 'vuci_components_task',
         counter: 0,
       };
@@ -113,19 +114,20 @@
           return;
         }
         
-        this.$spin()
         this.$uci.add(this.configuration, 'interface', name)
         this.$uci.set(this.configuration, name, 'name', name)
         this.$uci.set(this.configuration, name, 'proto', 'static')
-        await this.$uci.save().then(() => {
-          this.$uci.apply().then(() => {
-            this.$spin(false)
-            this.$message.success('Interface created')
-          })
-        })
-
-        this.showModal({ '.name': name });
-        this.reload();
+        
+        try {
+          await this.$uci.save();
+          await this.$uci.apply();
+          this.newInterfaceName = '';
+          this.$message.success('Interface created');
+          this.showModal({ '.name': name });
+          this.reload();
+        } catch (err) {
+          this.$message.error('Failed to create interface: ' + err.message);
+        }
       },
 
       handleDelete(id) {
