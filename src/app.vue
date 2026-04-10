@@ -33,9 +33,6 @@
           <vuci-form-item-input :uci-section="slot" label="DNS" name="dns" rules="ipaddr" />
         </vuci-named-section>
       </vuci-form>
-      <a-button @click="debug">
-        Debug
-      </a-button>
 
       <template #footer>
         <a-button @click="hideModal">Cancel</a-button>
@@ -103,22 +100,6 @@ export default {
       this.isModalOpen = false;
     },
 
-    async debug() {
-      const formRef = this.$refs.formRef;
-      const fields = formRef.fields;
-
-      console.log('=== FORM FIELDS DEBUG ===');
-      for (const [prop, field] of Object.entries(fields)) {
-        console.log(`Field: ${prop}`);
-        console.log(`  Initial value:`, field.initialValue);
-        console.log(`  Current model:`, field.model);
-        console.log(`  Changed:`, field.changed());
-        console.log(`  Config:`, field.config);
-        console.log(`  SID:`, field.sid);
-        console.log('---');
-      }
-    },
-
     async handleSave() {
       try {
         await this.$refs.formRef.save();
@@ -165,3 +146,9 @@ export default {
   }
 }
 </script>
+
+<style>
+form button{
+  display: none !important;
+}
+</style>
