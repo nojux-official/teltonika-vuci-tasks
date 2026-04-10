@@ -14,8 +14,8 @@
       </template>
 
       <template #action="{ s }">
-        <a-button size="small" @click="showModal(s)">Edit</a-button>
-        <a-button size="small" danger @click="handleDelete(s['.name'])">Delete</a-button>
+        <a-button style="margin-right: 10px;" type="primary" @click="showModal(s)">Edit</a-button>
+        <a-button style="margin-right: 10px;" type="danger" @click="handleDelete(s['.name'])">Delete</a-button>
       </template>
     </vuci-typed-section>
 
@@ -154,3 +154,13 @@
     }
   }
 </script>
+
+<style>
+button {
+  border-radius: 0 !important;
+}
+
+a, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next {
+  border-radius: 0 !important;
+}
+</style>
