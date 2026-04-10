@@ -26,7 +26,7 @@
       </a-form-item>
     </a-form>
 
-      <modal :configuration="configuration" :isModalOpen="isModalOpen" :selectedInterfaceName="selectedInterfaceName" />
+      <modal :configuration="configuration" :isModalOpen="isModalOpen" :selectedInterfaceName="selectedInterfaceName" @close="hideModal" @apply="reload" />
 
   </div>
 </template>

@@ -1,6 +1,6 @@
 <template>
     <a-modal :title="'Editing ' + selectedInterfaceName" v-model="isModalOpen">
-          <vuci-form :uci-config="configuration">
+          <vuci-form :uci-config="configuration" @applied="handleApplied">
             <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false" @change="handleProtoChange"
               :collapsible="false" :expanded="true" v-slot="{ s }" :card="false">
               <vuci-form-item-select :uci-section="s" :label="'Protocol'" name="proto" :options="['static', 'dhcp']" initial="static" required />
@@ -43,6 +43,10 @@ export default {
         this.$uci.set('vuci_components_task', id, 'gateway', undefined)
         this.$uci.set('vuci_components_task', id, 'dns', [])
       }
+    },
+    handleApplied() {
+      this.$emit('apply');
+      this.$emit('close');
     }
   },
 }
