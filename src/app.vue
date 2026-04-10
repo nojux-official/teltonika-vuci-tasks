@@ -32,7 +32,7 @@
       :title="'Edit ' + (modalValues.name || '')"
       :footer="null"
     >
-      <vuci-form v-if="isModalOpen"  uci-config="vuci_components_task" :key="selectedInterfaceName">
+      <vuci-form v-if="isModalOpen" ref="formRef" uci-config="vuci_components_task">
         <vuci-named-section type="interface" :name="selectedInterfaceName"
             :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
           <vuci-form-item-input :uci-section="slot" label="Interface name" name="name" rules="required"/>
@@ -42,6 +42,9 @@
           <vuci-form-item-input :uci-section="slot" label="DNS" name="dns" rules="ipaddr"/>
         </vuci-named-section>
       </vuci-form>
+      <a-button @click="debug">
+Debug
+      </a-button>
     </a-modal>
 
 
@@ -90,10 +93,30 @@ export default {
       
       this.selectedInterfaceName = interfaceName;
       this.isModalOpen = true;
+
     },
 
     hideModal() {
       this.isModalOpen = false;
+    },
+
+    async debug() {
+      console.log('=== DEBUG INFO ===');
+
+      console.log('Saving form changes to UCI state...');
+      await this.$refs.formRef.save();
+      await this.$refs.formRef.apply();
+      
+      const changeCount = this.$uci.changed();
+      console.log('Number of changes:', changeCount);
+      
+      console.log('UCI state values:', this.$uci.state.values);
+      
+      console.log('UCI state originals:', this.$uci.state.originals);
+      
+      console.log('Selected interface name:', this.selectedInterfaceName);
+      const sectionData = this.$uci.get('vuci_components_task', this.selectedInterfaceName);
+      console.log('Current section data:', sectionData);
     },
     
 
