@@ -1,19 +1,14 @@
 <template>
   <div class="example" style="padding: 24px; display: flex; flex-direction: column; align-items: stretch; width: 100%;">
-    <vuci-typed-section
-      ref="typedSection"
-      uci-config="vuci_components_task"
-      type="interface"
-      :columns="columns"
-    >
+    <vuci-typed-section ref="typedSection" uci-config="vuci_components_task" type="interface" :columns="columns">
       <template #name="{ s }">
         {{ s.name }}
       </template>
-      
+
       <template #address="{ s }">
         {{ s.address }}
       </template>
-      
+
       <template #netmask="{ s }">
         {{ s.netmask }}
       </template>
@@ -22,32 +17,24 @@
         <a-button size="small" @click="showModal(s)">Edit</a-button>
         <a-button size="small" danger @click="handleDelete(s['.name'])">Delete</a-button>
       </template>
-      
     </vuci-typed-section>
 
-    
 
-    <a-modal
-      v-model="isModalOpen"
-      :title="'Edit ' + (modalValues.name || '')"
-      :footer="null"
-    >
-      <vuci-form v-if="isModalOpen" ref="formRef" uci-config="vuci_components_task">
-        <vuci-named-section type="interface" :name="selectedInterfaceName"
-            :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
-          <vuci-form-item-input :uci-section="slot" label="Interface name" name="name" rules="required"/>
-          <vuci-form-item-input :uci-section="slot" label="IP address" name="address" rules="ipaddr"/>
-          <vuci-form-item-input :uci-section="slot" label="Netmask" name="netmask" rules="netmask4"/>
-          <vuci-form-item-input :uci-section="slot" label="Gateway" name="gateway" rules="ipaddr"/>
-          <vuci-form-item-input :uci-section="slot" label="DNS" name="dns" rules="ipaddr"/>
+    <a-modal :title="'Editing ' + selectedInterfaceName" v-model="isModalOpen" :width="800">
+      <vuci-form uci-config="vuci_components_task" ref="formRef">
+        <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false"
+          :collapsible="false" :expanded="true" v-slot="{ s }" :card="false">
+          <vuci-form-item-select :uci-section="s" :label="'Protocol'" name="proto" :options="['static', 'dhcp']" initial="static" required />
+          <vuci-form-item-input :uci-section="s" :label="'IP address'" name="address" placeholder="192.168.1.15"
+            depend="proto === 'static'" rules="ipaddr" required />
+          <vuci-form-item-input :uci-section="s" :label="'Netmask'" name="netmask" placeholder="255.255.255.0"
+            depend="proto === 'static'" rules="netmask4" required />
+          <vuci-form-item-input :uci-section="s" :label="'Gateway'" name="gateway" placeholder="192.168.1.254"
+            depend="proto === 'static'" rules="ipaddr" />
+          <vuci-form-item-list :uci-section="s" :label="'DNS'" name="dns" depend="proto === 'static'" rules="ipaddr" />
         </vuci-named-section>
       </vuci-form>
-      <a-button @click="debug">
-Debug
-      </a-button>
     </a-modal>
-
-
   </div>
 </template>
 
@@ -65,7 +52,7 @@ export default {
   },
 
   computed: {
-    columns () {
+    columns() {
       return [
         {
           name: 'name',
@@ -90,7 +77,7 @@ export default {
   methods: {
     async showModal(s) {
       const interfaceName = s['.name'];
-      
+
       this.selectedInterfaceName = interfaceName;
       this.isModalOpen = true;
 
@@ -99,26 +86,6 @@ export default {
     hideModal() {
       this.isModalOpen = false;
     },
-
-    async debug() {
-      console.log('=== DEBUG INFO ===');
-
-      console.log('Saving form changes to UCI state...');
-      await this.$refs.formRef.save();
-      await this.$refs.formRef.apply();
-      
-      const changeCount = this.$uci.changed();
-      console.log('Number of changes:', changeCount);
-      
-      console.log('UCI state values:', this.$uci.state.values);
-      
-      console.log('UCI state originals:', this.$uci.state.originals);
-      
-      console.log('Selected interface name:', this.selectedInterfaceName);
-      const sectionData = this.$uci.get('vuci_components_task', this.selectedInterfaceName);
-      console.log('Current section data:', sectionData);
-    },
-    
 
     handleReject() {
       this.isModalOpen = false;
