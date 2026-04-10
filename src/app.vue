@@ -34,6 +34,9 @@
           <vuci-form-item-list :uci-section="s" :label="'DNS'" name="dns" depend="proto === 'static'" rules="ipaddr" />
         </vuci-named-section>
       </vuci-form>
+
+      <template #footer />
+        
     </a-modal>
   </div>
 </template>
