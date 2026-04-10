@@ -1,6 +1,6 @@
 <template>
   <div class="example" style="padding: 24px; display: flex; flex-direction: column; align-items: stretch; width: 100%;">
-    <vuci-typed-section ref="typedSection" :uci-config="configuration" type="interface" :columns="columns">
+    <vuci-typed-section ref="typedSection" :uci-config="configuration" type="interface" :columns="columns" :key="counter">
       <template #name="{ s }">
         {{ s.name }}
       </template>
@@ -26,7 +26,7 @@
       </a-form-item>
     </a-form>
 
-      <modal :configuration="configuration" :isModalOpen="isModalOpen" :selectedInterfaceName="selectedInterfaceName" @close="hideModal" @apply="reload" />
+    <modal :configuration="configuration" :isModalOpen="isModalOpen" :selectedInterfaceName="selectedInterfaceName" @close="hideModal" @apply="reload" />
 
   </div>
 </template>
@@ -43,6 +43,7 @@
         isModalOpen: false,
         selectedInterfaceName: null,
         configuration: 'vuci_components_task',
+        counter: 0,
       };
     },
     computed: {
@@ -112,11 +113,13 @@
           return;
         }
         
+        this.$spin()
         this.$uci.add(this.configuration, 'interface', name)
         this.$uci.set(this.configuration, name, 'name', name)
         this.$uci.set(this.configuration, name, 'proto', 'static')
         await this.$uci.save().then(() => {
           this.$uci.apply().then(() => {
+            this.$spin(false)
             this.$message.success('Interface created')
           })
         })
@@ -144,10 +147,7 @@
       },
 
       reload() {
-        delete this.$uci.state.values[this.configuration];
-        return this.$uci.load(this.configuration).then(() => {
-          this.$refs.typedSection.load();
-        });
+        this.counter += 1;
       },
     }
   }
