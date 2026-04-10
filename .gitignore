@@ -22,3 +22,16 @@ pnpm-debug.log*
 *.sln
 *.sw?
 
+
+
+.browserslistrc
+.editorconfig
+.eslintignore
+.eslintrc.js
+.prettierignore
+.npmrc
+babel.config.js
+package.json
+package-lock.json
+README.md
+vue.config.js
