@@ -1,6 +1,6 @@
 <template>
   <div class="example" style="padding: 24px; display: flex; flex-direction: column; align-items: stretch; width: 100%;">
-    <vuci-typed-section ref="typedSection" uci-config="vuci_components_task" type="interface" :columns="columns">
+    <vuci-typed-section ref="typedSection" :uci-config="configuration" type="interface" :columns="columns">
       <template #name="{ s }">
         {{ s.name }}
       </template>
@@ -19,41 +19,25 @@
       </template>
     </vuci-typed-section>
 
-
-    <a-modal :title="'Editing ' + selectedInterfaceName" v-model="isModalOpen" :width="800">
-      <vuci-form uci-config="vuci_components_task" ref="formRef">
-        <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false" @change="handleProtoChange"
-          :collapsible="false" :expanded="true" v-slot="{ s }" :card="false">
-          <vuci-form-item-select :uci-section="s" :label="'Protocol'" name="proto" :options="['static', 'dhcp']" initial="static" required />
-          <vuci-form-item-input :uci-section="s" :label="'IP address'" name="address" placeholder="192.168.1.15"
-            depend="proto === 'static'" rules="ipaddr" required />
-          <vuci-form-item-input :uci-section="s" :label="'Netmask'" name="netmask" placeholder="255.255.255.0"
-            depend="proto === 'static'" rules="netmask4" required />
-          <vuci-form-item-input :uci-section="s" :label="'Gateway'" name="gateway" placeholder="192.168.1.254"
-            depend="proto === 'static'" rules="ipaddr" />
-          <vuci-form-item-list :uci-section="s" :label="'DNS'" name="dns" depend="proto === 'static'" rules="ipaddr" />
-        </vuci-named-section>
-      </vuci-form>
-
-      <template #footer />
-        
-    </a-modal>
+    <modal :configuration="configuration" :isModalOpen="isModalOpen" :selectedInterfaceName="selectedInterfaceName"/>
+    
   </div>
 </template>
 
 <script>
+import modal from './modal.vue'
+
 export default {
+  components: {
+    modal
+  },
   data() {
     return {
       isModalOpen: false,
-      modalValues: {},
       selectedInterfaceName: null,
-      name: '',
-      page: 1,
-      totalPages: 1
+      configuration: 'vuci_components_task',
     };
   },
-
   computed: {
     columns() {
       return [
@@ -83,7 +67,6 @@ export default {
 
       this.selectedInterfaceName = interfaceName;
       this.isModalOpen = true;
-
     },
 
     hideModal() {
