@@ -22,7 +22,7 @@
 
     <a-modal :title="'Editing ' + selectedInterfaceName" v-model="isModalOpen" :width="800">
       <vuci-form uci-config="vuci_components_task" ref="formRef">
-        <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false"
+        <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false" @change="handleProtoChange"
           :collapsible="false" :expanded="true" v-slot="{ s }" :card="false">
           <vuci-form-item-select :uci-section="s" :label="'Protocol'" name="proto" :options="['static', 'dhcp']" initial="static" required />
           <vuci-form-item-input :uci-section="s" :label="'IP address'" name="address" placeholder="192.168.1.15"
@@ -85,6 +85,17 @@ export default {
 
     hideModal() {
       this.isModalOpen = false;
+    },
+
+    handleProtoChange(id, self) {
+      const proto = self.vuciForm.form[`${id}_proto`]
+      
+      if (proto === 'dhcp') {
+        this.$uci.set('vuci_components_task', id, 'address', undefined)
+        this.$uci.set('vuci_components_task', id, 'netmask', undefined)
+        this.$uci.set('vuci_components_task', id, 'gateway', undefined)
+        this.$uci.set('vuci_components_task', id, 'dns', [])
+      }
     },
 
     handleReject() {
