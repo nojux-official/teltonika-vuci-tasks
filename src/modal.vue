@@ -52,3 +52,22 @@ export default {
 }
 
 </script>
+
+<style>
+button {
+  border-radius: 0 !important;
+}
+
+a, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next {
+  border-radius: 0 !important;
+}
+
+/* .ant-input, .ant-select-selection {
+  text-align: center;
+  background-color: lightgray !important;
+  text-align: center !important;
+  border: unset !important;
+
+} */
+
+</style>
