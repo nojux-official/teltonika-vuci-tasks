@@ -32,14 +32,15 @@
       :title="'Edit ' + (modalValues.name || '')"
       :footer="null"
     >
-      <vuci-form v-if="isModalOpen" :key="selectedInterfaceName" uci-config="vuci_components_task_form">
-        <vuci-typed-section type="interface" :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
+      <vuci-form v-if="isModalOpen"  uci-config="vuci_components_task" :key="selectedInterfaceName">
+        <vuci-named-section type="interface" :name="selectedInterfaceName"
+            :anonymous="false" :addremove="false" :collapsible="false" :expanded="true" v-slot="{ s: slot }">
           <vuci-form-item-input :uci-section="slot" label="Interface name" name="name" rules="required"/>
           <vuci-form-item-input :uci-section="slot" label="IP address" name="address" rules="ipaddr"/>
           <vuci-form-item-input :uci-section="slot" label="Netmask" name="netmask" rules="netmask4"/>
           <vuci-form-item-input :uci-section="slot" label="Gateway" name="gateway" rules="ipaddr"/>
           <vuci-form-item-input :uci-section="slot" label="DNS" name="dns" rules="ipaddr"/>
-        </vuci-typed-section>
+        </vuci-named-section>
       </vuci-form>
     </a-modal>
 
@@ -87,48 +88,16 @@ export default {
     async showModal(s) {
       const interfaceName = s['.name'];
       
-      delete this.$uci.state.values['vuci_components_task_form'];
-      
-      this.$uci.state.values['vuci_components_task_form'] = {
-        [interfaceName]: { ...s }
-      };
-
-      return this.$uci.load('vuci_components_task_form').then(() => {
-        this.selectedInterfaceName = interfaceName;
-        this.isModalOpen = true;
-      });
+      this.selectedInterfaceName = interfaceName;
+      this.isModalOpen = true;
     },
 
-    handleSave() {
-      const interfaceName = this.selectedInterfaceName;
-      const formData = this.$uci.get('vuci_components_task_form');
-      const editedSection = formData[interfaceName];
-
-      if (!editedSection) {
-        this.$message.error('Form data not found');
-        return;
-      }
-
-      this.$uci.set('vuci_components_task', interfaceName, 'name', editedSection.name);
-      this.$uci.set('vuci_components_task', interfaceName, 'address', editedSection.address);
-      this.$uci.set('vuci_components_task', interfaceName, 'netmask', editedSection.netmask);
-      this.$uci.set('vuci_components_task', interfaceName, 'gateway', editedSection.gateway);
-      this.$uci.set('vuci_components_task', interfaceName, 'dns', editedSection.dns);
-
-      this.$uci.save().then(() => {
-        return this.$uci.apply();
-      }).then(() => {
-        delete this.$uci.state.values['vuci_components_task_form'];
-        this.$message.success('Interface updated successfully');
-        this.isModalOpen = false;
-        return this.reload();
-      }).catch(err => {
-        this.$message.error('Failed to update interface: ' + err.message);
-      });
+    hideModal() {
+      this.isModalOpen = false;
     },
+    
 
     handleReject() {
-      delete this.$uci.state.values['vuci_components_task_form'];
       this.isModalOpen = false;
       this.reload();
     },
