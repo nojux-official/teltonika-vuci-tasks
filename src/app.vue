@@ -22,7 +22,7 @@
     <a-form>
       <a-form-item label="Interface name">
         <a-input v-model:value="newInterfaceName" />
-        <a-button type="primary" @click="handleCreateInterface(newInterfaceName)">Create</a-button>
+        <a-button style="margin-left: 10px;" type="primary" @click="handleCreateInterface(newInterfaceName)">Create</a-button>
       </a-form-item>
     </a-form>
 
@@ -71,7 +71,7 @@
       },
     },
     methods: {
-      async showModal(s) {
+      showModal(s) {
         const interfaceName = s['.name'];
 
         this.selectedInterfaceName = interfaceName;
@@ -91,11 +91,6 @@
           this.$uci.set('vuci_components_task', id, 'gateway', undefined)
           this.$uci.set('vuci_components_task', id, 'dns', [])
         }
-      },
-
-      handleReject() {
-        this.isModalOpen = false;
-        this.reload();
       },
 
       async handleCreateInterface(name) {

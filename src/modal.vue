@@ -1,5 +1,5 @@
 <template>
-    <a-modal :title="'Editing ' + selectedInterfaceName" v-model="isModalOpen">
+    <a-modal :title="'Editing ' + selectedInterfaceName" :visible="isModalOpen" @update:visible="handleModalClose" @cancel="handleCancel" >
           <vuci-form :uci-config="configuration" v-if="isModalOpen" @applied="handleApplied">
             <vuci-named-section type="interface" :name="selectedInterfaceName" :anonymous="false" :addremove="false" @change="handleProtoChange"
               :collapsible="false" :expanded="true" v-slot="{ s }" :card="false">
@@ -14,7 +14,9 @@
             </vuci-named-section>
           </vuci-form>
     
-          <template #footer />
+          <template #footer>
+            <a-button @click="handleCancel">Cancel</a-button>
+          </template>
     
         </a-modal>
 </template>
@@ -46,6 +48,12 @@ export default {
     },
     handleApplied() {
       this.$emit('apply');
+      this.$emit('close');
+    },
+    handleModalClose() {
+      this.$emit('close');
+    },
+    handleCancel() {
       this.$emit('close');
     }
   },
