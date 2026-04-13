@@ -5,7 +5,7 @@
     },
     "examples/components": {
         "title": "Components",
-        "view": "build-app",
+        "view": "vuci-app-components",
         "index": 10
     }
 }
