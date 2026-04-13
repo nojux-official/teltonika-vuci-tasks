@@ -8,10 +8,10 @@
       <progress class="progress is-big is-dark" max="100">45%</progress>
 
       <Card :title="'System Information'" :items="systemItems"></Card>
-      <!-- <Card :title="'System Information'" :items="systemItems"></Card>
-      <Card :title="'System Information'" :items="systemItems"></Card>
-      <Card :title="'System Information'" :items="systemItems"></Card>
-      <Card :title="'System Information'" :items="systemItems"></Card> -->
+      <Card :title="'Lan'" :items="lanItems"></Card>
+      <Card :title="'Wan'" :items="wanItems"></Card>
+      <Card :title="'Recent Network Events'" :items="recentNetworkEvents"></Card>
+      <Card :title="'Recent System Events'" :items="recentSystemEvents"></Card>
     </div>
   </div>
 </template>
@@ -28,8 +28,6 @@ export default {
   },
   data() {
     return {
-
-
       systemItems: [
         { id: 1, label: 'CPU Usage', value: '80', render: (item) => `CPU Usage: ${item.value}%` },
         { id: 2, label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
@@ -37,10 +35,19 @@ export default {
         { id: 4, label: 'Local Time', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
         { id: 5, label: 'Firmware Version', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
       ],
-
-
-
-
+      lanItems: [
+        { id: 1, label: 'LAN IP', value: '192.168.1.1', render: (item) => `LAN IP: ${item.value}` }
+      ],
+      wanItems: [
+        { id: 1, label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
+      ],
+      recentNetworkEvents: [
+        { id: 1, datetime: new Date(), event_description: 'Device connected to LAN', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` }
+      ],
+      recentSystemEvents: [
+        { id: 1, datetime: new Date(), event_description: 'System rebooted', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` } 
+      ]
+      
     };
   },
   
