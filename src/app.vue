@@ -1,6 +1,6 @@
 <template>
   <div class="example" style="padding: 24px; display: flex; flex-direction: column; align-items: stretch; width: 100%;">
-    <vuci-typed-section ref="typedSection" :uci-config="configuration" type="interface" :columns="columns" :key="counter">
+    <vuci-typed-section :uci-config="configuration" type="interface" :columns="columns" :key="counter">
       <template #name="{ s }">
         {{ s.name }}
       </template>
