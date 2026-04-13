@@ -3,8 +3,6 @@
     
     <Drawer></Drawer>
     <div class="content flexbox container">
-      <progress class="progress is-big is-dark" max="100">45%</progress>
-
       <Card :title="'System Information'" :items="systemItems"></Card>
       <Card :title="'Lan'" :items="lanItems"></Card>
       <Card :title="'Wan'" :items="wanItems"></Card>
@@ -27,23 +25,23 @@ export default {
   data() {
     return {
       systemItems: [
-        { id: 1, label: 'CPU Usage', value: '80', render: (item) => `CPU Usage: ${item.value}%` },
-        { id: 2, label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
-        { id: 3, label: 'Uptime', value: '5 days', render: (item) => `Uptime: ${item.value}` },
-        { id: 4, label: 'Local Time', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
-        { id: 5, label: 'Firmware Version', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
+        { id: 1, type: 'bar', label: 'CPU Usage', value: '80', render: (item) => `CPU load: (${item.value}%)` },
+        { id: 2, type: 'bar', label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
+        { id: 3, type: 'text', label: 'Uptime', value: '5 days', render: (item) => `Uptime: ${item.value}` },
+        { id: 4, type: 'text', label: 'Local Time', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
+        { id: 5, type: 'text', label: 'Firmware Version', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
       ],
       lanItems: [
-        { id: 1, label: 'LAN IP', value: '192.168.1.1', render: (item) => `LAN IP: ${item.value}` }
+        { id: 1, type: 'text', label: 'LAN IP', value: '192.168.1.1', render: (item) => `LAN IP: ${item.value}` }
       ],
       wanItems: [
-        { id: 1, label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
+        { id: 1, type: 'text', label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
       ],
       recentNetworkEvents: [
-        { id: 1, datetime: new Date(), event_description: 'Device connected to LAN', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` }
+        { id: 1, type: 'text', datetime: new Date(), event_description: 'Device connected to LAN', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` }
       ],
       recentSystemEvents: [
-        { id: 1, datetime: new Date(), event_description: 'System rebooted', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` } 
+        { id: 1, type: 'text', datetime: new Date(), event_description: 'System rebooted', render: (item) => `${item.datetime.toLocaleString()}: ${item.event_description}` } 
       ]
       
     };
