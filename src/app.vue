@@ -7,19 +7,20 @@
 
       <progress class="progress is-big is-dark" max="100">45%</progress>
 
+      <Card></Card>
     </div>
   </div>
 </template>
 
 <script>
-// import Card from './card.vue';
-
+import Card from './card.vue';
 import Drawer from './drawer.vue';
 
 export default {
   name: 'App',
   components: {
     Drawer,
+    Card
   },
   data() {
     return {

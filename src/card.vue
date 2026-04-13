@@ -1,5 +1,6 @@
 <template>
-  <div class="card">
+  <div class="card box" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
+    hello
     <Head></Head>
     <Dummy>
         <span>
@@ -17,6 +18,7 @@ export default {
   name: 'Card',
   data() {
     return {
+      isDragging: false
     };
   },
   props: {
@@ -24,6 +26,13 @@ export default {
   computed: {
   },
   methods: {
+    onDragStart(event) {
+      this.isDragging = true;
+      event.dataTransfer.effectAllowed = 'move';
+    },
+    onDragEnd(event) {
+      this.isDragging = false;
+    }
   }
 };
 </script>
