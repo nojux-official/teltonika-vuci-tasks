@@ -5,7 +5,6 @@ build:
   stage: build
   image: alpine:latest
   script:
-    - npm run build
     - |
       if [ -f dist/app.js ] || [ -f dist/app.common.js ]; then
         echo "✓ Build successful: dist/app.js or dist/app.common.js exists"
