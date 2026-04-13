@@ -7,7 +7,11 @@
 
       <progress class="progress is-big is-dark" max="100">45%</progress>
 
-      <Card :items="systemItems"></Card>
+      <Card :title="'System Information'" :items="systemItems"></Card>
+      <!-- <Card :title="'System Information'" :items="systemItems"></Card>
+      <Card :title="'System Information'" :items="systemItems"></Card>
+      <Card :title="'System Information'" :items="systemItems"></Card>
+      <Card :title="'System Information'" :items="systemItems"></Card> -->
     </div>
   </div>
 </template>
@@ -25,10 +29,17 @@ export default {
   data() {
     return {
 
+
       systemItems: [
         { id: 1, label: 'CPU Usage', value: '80', render: (item) => `CPU Usage: ${item.value}%` },
         { id: 2, label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
+        { id: 3, label: 'Uptime', value: '5 days', render: (item) => `Uptime: ${item.value}` },
+        { id: 4, label: 'Local Time', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
+        { id: 5, label: 'Firmware Version', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
       ],
+
+
+
 
     };
   },

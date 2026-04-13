@@ -1,13 +1,14 @@
 <template>
   <div class="card box" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
     <p class="card-header-title">
-      Card
+      {{ title }}
     </p>
     <div class="card-content">
       <div class="content">
-        <span v-for="item in items" :key="item.id">
-          {{ item.render(item) }}
-        </span>
+        <div v-for="item in items" :key="item.id">
+          <span>{{ item.render(item) }}</span>
+          <br>
+        </div>
       </div>
     </div>
   </div>
@@ -23,6 +24,10 @@ export default {
     };
   },
   props: {
+    title: {
+      type: String,
+      default: 'Card'
+    },
     items: {
       type: Array,
       default: () => []
