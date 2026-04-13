@@ -1,0 +1,19 @@
+stages:
+  - build
+
+build:
+  stage: build
+  image: alpine:latest
+  script:
+    - npm run build
+    - |
+      if [ -f dist/app.js ] || [ -f dist/app.common.js ]; then
+        echo "✓ Build successful: dist/app.js or dist/app.common.js exists"
+        exit 0
+      else
+        echo "✗ Build failed: neither dist/app.js nor dist/app.common.js found"
+        exit 1
+      fi
+  artifacts:
+    paths:
+      - dist/
