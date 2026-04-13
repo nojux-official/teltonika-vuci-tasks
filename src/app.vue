@@ -160,7 +160,7 @@ button {
   border-radius: 0 !important;
 }
 
-a, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next {
+a{
   border-radius: 0 !important;
 }
 </style>
