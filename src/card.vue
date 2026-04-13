@@ -6,7 +6,11 @@
     <div class="card-content">
       <div class="content">
         <div v-for="item in items" :key="item.id">
-          <span>{{ item.render(item) }}</span>
+         
+          <progress v-if="item.type && item.type === 'bar'" 
+            class="progress is-link is-small" :value="item.value" max="100">
+          </progress>
+          <span v-else>{{ item.render(item) }}</span>
           <br>
         </div>
       </div>
