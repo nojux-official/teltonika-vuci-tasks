@@ -82,17 +82,6 @@
         this.isModalOpen = false;
       },
 
-      handleProtoChange(id, self) {
-        const proto = self.vuciForm.form[`${id}_proto`]
-
-        if (proto === 'dhcp') {
-          this.$uci.set('vuci_components_task', id, 'address', undefined)
-          this.$uci.set('vuci_components_task', id, 'netmask', undefined)
-          this.$uci.set('vuci_components_task', id, 'gateway', undefined)
-          this.$uci.set('vuci_components_task', id, 'dns', [])
-        }
-      },
-
       async handleCreateInterface(name) {
         if (!name) {
           this.$message.error('Interface name cannot be empty');
