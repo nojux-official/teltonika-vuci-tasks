@@ -7,7 +7,7 @@
 
       <progress class="progress is-big is-dark" max="100">45%</progress>
 
-      <Card></Card>
+      <Card :items="systemItems"></Card>
     </div>
   </div>
 </template>
@@ -24,6 +24,12 @@ export default {
   },
   data() {
     return {
+
+      systemItems: [
+        { id: 1, label: 'CPU Usage', value: '80', render: (item) => `CPU Usage: ${item.value}%` },
+        { id: 2, label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
+      ],
+
     };
   },
   
@@ -32,6 +38,10 @@ export default {
   computed: {
   },
   methods: {
+
+    valueRenderer(item) {
+      return item.value;
+    }
   }
 };
 </script>
