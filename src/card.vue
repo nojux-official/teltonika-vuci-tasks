@@ -46,3 +46,10 @@ export default {
   }
 };
 </script>
+
+<style>
+.card {
+  margin: 10px;
+  width: 300px;
+}
+</style>

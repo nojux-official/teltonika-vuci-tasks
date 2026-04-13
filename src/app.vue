@@ -2,9 +2,7 @@
   <div class="app box">
     
     <Drawer></Drawer>
-    <div class="content flexbox box">
-      Content
-
+    <div class="content flexbox container">
       <progress class="progress is-big is-dark" max="100">45%</progress>
 
       <Card :title="'System Information'" :items="systemItems"></Card>
@@ -79,12 +77,14 @@ export default {
   margin: 0;
   height: 100%;
   flex: 1;
-  background-color: rgb(222, 222, 190);
+
+  /* background-color: rgb(222, 222, 190); */
 }
 
 .flexbox {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 10px;
 }
 </style>

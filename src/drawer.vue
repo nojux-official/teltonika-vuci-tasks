@@ -51,6 +51,6 @@ export default {
   padding: 5px;
   width: 200px;
   height: 100%;
-  background-color: lightblue;
+  /* background-color: lightblue; */
 }
 </style>
