@@ -6,11 +6,11 @@ build:
   image: alpine:latest
   script:
     - |
-      if [ -f vue/dist/app.js ] || [ -f dist/app.js ]; then
-        echo "✓ Build successful: vue/dist/app.js or dist/app.js exists"
+      if [ -f vue/dist/app.js ] || [ -f dist/app.common.js ]; then
+        echo "✓ Build successful: vue/dist/app.js or dist/app.common.js exists"
         exit 0
       else
-        echo "✗ Build failed: neither vue/dist/app.js nor dist/app.js found"
+        echo "✗ Build failed: neither vue/dist/app.js nor dist/app.common.js found"
         exit 1
       fi
   artifacts:
