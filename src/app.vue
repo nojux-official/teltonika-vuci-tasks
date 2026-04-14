@@ -107,13 +107,17 @@ export default {
     }  
       
       
-    // const diskInfo = await this.$system.getDiskInfo();  
+    const diskInfo = await this.$system.getDiskInfo();  
       
     this.cpu_percent = cpuPercentage;  
     this.uptime = '%t'.format(uptime);  
     this.localtime = new Date(localtime * 1000).toLocaleString('lt');  
     this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
-    // this.flash_percent = Math.floor((diskInfo.root.used / diskInfo.root.total) * 100);  
+    
+    console.log('diskInfo.root:', diskInfo.root);
+    const total = Math.abs(diskInfo.root.total);
+    const used = Math.abs(diskInfo.root.used);
+    this.flash_percent = Math.floor((used / total) * 100);  
     this.firmware_version = release.revision;  
 
     console.log('Fetched system data:', { hostname, model, system, release, kernel, localtime, uptime, memory });
@@ -124,7 +128,7 @@ console.log('firmware version:', release.revision);
       { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `${item.value}` },
       { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `${item.value}` },
       { id: 4, type: 'bar', label: 'MEMORY USAGE', value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
-      // { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
+      { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
       { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: this.firmware_version, render: (item) => `${item.value}` }
     ];
     }
