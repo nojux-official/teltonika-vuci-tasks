@@ -77,7 +77,8 @@ export default {
   mounted() {
     this.fetchSystemData();
     // Refresh every 5 seconds
-    setInterval(() => this.fetchSystemData(), 5000);
+    // setInterval(() => this.fetchSystemData(), 5000);
+
   },
   methods: {
 
@@ -111,17 +112,20 @@ export default {
     // this.uptime = uptime;  
     // this.cpu_percent = cpuPercentage;  
     // this.localtime = localtime;  
-    // this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
+    this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
     // this.flash_percent = Math.floor((diskInfo.root.used / diskInfo.root.total) * 100);  
-    // this.firmware_version = release.revision;  
+    this.firmware_version = release.revision;  
+
+    console.log('Fetched system data:', { hostname, model, system, release, kernel, localtime, uptime, memory });
+console.log('firmware version:', release.revision);
 
     this.systemItems = [
-      { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '20', render: (item) => `CPU load: (${item.value}%)` },
-      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `Uptime: ${item.value}` },
-      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `Local Time: ${item.value}` },
-      { id: 4, type: 'bar', label: 'MEMORY USAGE', value: '70', render: (item) => `RAM: ${item.value}%` },
-      { id: 5, type: 'bar', label: '', value: '90', render: (item) => `FLASH: ${item.value}%` },
-      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: 'v1.0', render: (item) => `${item.value}` }
+      // { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '20', render: (item) => `CPU load: (${item.value}%)` },
+      // { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `${item.value}` },
+      // { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `${item.value}` },
+      { id: 4, type: 'bar', label: 'MEMORY USAGE', value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
+      // { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
+      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: this.firmware_version, render: (item) => `${item.value}` }
     ];
     }
   }
