@@ -64,7 +64,8 @@ export default {
       localtime: new Date(),
       memory_percent: 0,
       flash_percent: 0,
-      firmware_version: ''
+      firmware_version: '',
+      lastCPUTime: null
     };
   },
   
@@ -118,9 +119,9 @@ export default {
     const used = Math.abs(diskInfo.root.used);
     this.flash_percent = Math.floor((used / total) * 100);  
     this.firmware_version = release.revision;  
+    this.lastCPUTime = cpuTimes;
 
     console.log('Fetched system data:', { hostname, model, system, release, kernel, localtime, uptime, memory });
-console.log('firmware version:', release.revision);
 
     this.systemItems = [
       { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: this.cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
