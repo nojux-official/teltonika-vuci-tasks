@@ -59,17 +59,35 @@ export default {
       recentNetworkEventsChecked: true,
       recentSystemEventsChecked: true,
       
+      cpu_percent: 0,
+      uptime: 0,
+      localtime: new Date(),
+      memory_percent: 0,
+      flash_percent: 0
     };
   },
   
   props: {
   },
   computed: {
+  
+
+  },
+  mounted() {
+    this.fetchSystemData();
   },
   methods: {
 
     valueRenderer(item) {
       return item.value;
+    },
+
+    fetchSystemData(){
+      const { hostname, model, system, release, kernel, localtime, uptime, memory } = this.$System.getInfo();
+      this.uptime = uptime;
+      this.localtime = localtime;
+      this.memory_percent = memory.percent;
+      this.flash_percent = memory.flash_percent;
     }
   }
 };
