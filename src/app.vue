@@ -31,7 +31,7 @@ export default {
   data() {
     return {
       systemItems: [
-        { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '80', render: (item) => `CPU load: (${item.value}%)` },
+        { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '0', render: (item) => `CPU load: (${item.value}%)` },
         { id: 2, type: 'text', label: 'ROUTER UPTIME', value: '5 days', render: (item) => `Uptime: ${item.value}` },
         { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
         { id: 4, type: 'bar', label: 'MEMORY USAGE', value: '60', render: (item) => `RAM: ${item.value}%` },
@@ -59,7 +59,7 @@ export default {
       recentNetworkEventsChecked: true,
       recentSystemEventsChecked: true,
       
-      cpu_percent: '50',
+      cpu_percent: 0,
       uptime: 0,
       localtime: new Date(),
       memory_percent: 0,
@@ -90,27 +90,27 @@ export default {
     
     const { hostname, model, system, release, kernel, localtime, uptime, memory } = await this.$system.getInfo();  
       
-    // const cpuTimes = await this.$rpc.call('system', 'cpu_time');  
-    // let cpuPercentage = 0;  
+    const cpuTimes = await this.$rpc.call('system', 'cpu_time');  
+    let cpuPercentage = 0;  
       
-    // if (this.lastCPUTime) {  
-    //   const idle1 = this.lastCPUTime[3];  
-    //   const idle2 = cpuTimes[3];  
+    if (this.lastCPUTime) {  
+      const idle1 = this.lastCPUTime[3];  
+      const idle2 = cpuTimes[3];  
         
-    //   let total1 = 0;  
-    //   let total2 = 0;  
+      let total1 = 0;  
+      let total2 = 0;  
         
-    //   this.lastCPUTime.forEach(t => { total1 += t; });  
-    //   cpuTimes.forEach(t => { total2 += t; });  
+      this.lastCPUTime.forEach(t => { total1 += t; });  
+      cpuTimes.forEach(t => { total2 += t; });  
         
-    //   cpuPercentage = Math.floor(((total2 - total1 - (idle2 - idle1)) / (total2 - total1)) * 100);  
-    // }  
+      cpuPercentage = Math.floor(((total2 - total1 - (idle2 - idle1)) / (total2 - total1)) * 100);  
+    }  
       
       
     // const diskInfo = await this.$system.getDiskInfo();  
       
+    this.cpu_percent = cpuPercentage;  
     this.uptime = '%t'.format(uptime);  
-    // this.cpu_percent = cpuPercentage;  
     this.localtime = new Date(localtime * 1000).toLocaleString('lt');  
     this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
     // this.flash_percent = Math.floor((diskInfo.root.used / diskInfo.root.total) * 100);  
@@ -120,7 +120,7 @@ export default {
 console.log('firmware version:', release.revision);
 
     this.systemItems = [
-      // { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '20', render: (item) => `CPU load: (${item.value}%)` },
+      { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: this.cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
       { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `${item.value}` },
       { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `${item.value}` },
       { id: 4, type: 'bar', label: 'MEMORY USAGE', value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
