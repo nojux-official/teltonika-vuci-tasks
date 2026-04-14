@@ -41,10 +41,10 @@ export default {
         { id: 2, type: 'text', label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
       ],
       recentNetworkEvents: [
-        { id: 1, type: 'text', label: new Date(), value: 'Device connected to LAN', render: (item) => `${item.value}` }
+        { id: 1, type: 'text', label: new Date().toLocaleString('lt'), value: 'Device connected to LAN', render: (item) => `${item.value}` }
       ],
       recentSystemEvents: [
-        { id: 1, type: 'text', label: new Date(), value: 'System rebooted', render: (item) => `${item.value}` } 
+        { id: 1, type: 'text', label: new Date().toLocaleString('lt'), value: 'System rebooted', render: (item) => `${item.value}` } 
       ]
       
     };
