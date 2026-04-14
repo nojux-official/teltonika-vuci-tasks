@@ -2,10 +2,16 @@
   <div class="card box" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
     <p class="card-header-title">
       {{ title }}
+      <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id">
+        <div v-if="item.type === 'bar'">
+          <label>{{ item.render(item) }}</label>
+          <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
+        </div>
+      </div>  
     </p>
     <div class="card-content">
       <div class="content">
-        <div v-for="item in items" :key="item.id">
+        <div v-for="item in items" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id">
           <div v-if="item.type === 'bar'">
             <label>{{ item.render(item) }}</label>
             <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
@@ -55,5 +61,10 @@ export default {
 .card {
   margin: 10px;
   width: 300px;
+}
+.card-content {
+  height: 150px;
+  overflow-y: auto;
+  background-color: var(--bulma-scheme-main)
 }
 </style>
