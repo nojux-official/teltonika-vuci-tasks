@@ -1,23 +1,29 @@
 <template>
   <div class="card box" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
-    <p class="card-header-title">
-      {{ title }}
-      <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id">
-        <div v-if="item.type === 'bar'">
-          <label>{{ item.render(item) }}</label>
-          <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
+    <div class="card-header">
+      <p class="card-header-title is-5">{{ title }}</p>
+      <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id" class="card-header-icon">
+        <div v-if="item.type === 'bar'" class="is-flex is-flex-direction-column is-align-items-flex-end">
+          <span class="is-size-7 has-text-link">{{ item.render(item) }}</span>
+          <progress class="progress is-link is-small mt-1" :value="item.value" max="100" style="width: 100px;"></progress>
         </div>
-      </div>  
-    </p>
+      </div>
+    </div>
     <div class="card-content">
       <div class="content">
-        <div v-for="item in items" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id">
+        <div v-for="item in items" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id"
+            class="pb-3 item-row">
           <div v-if="item.type === 'bar'">
-            <label>{{ item.render(item) }}</label>
+            <div class="is-flex is-justify-content-space-between is-align-items-center mb-2">
+              <span class="is-size-7 has-text-grey-light">{{ item.label }}</span>
+              <span class="is-size-7 has-text-info">{{ item.render(item) }}</span>
+            </div>
             <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
           </div>
-          <span v-else>{{ item.render(item) }}</span>
-          <br>
+          <div v-else class="is-flex is-justify-content-space-between is-align-items-center">
+            <span class="is-size-7 has-text-grey-light">{{ item.label }}</span>
+            <span class="is-size-7 has-text-info">{{ item.value }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -63,8 +69,10 @@ export default {
   width: 300px;
 }
 .card-content {
-  height: 150px;
-  overflow-y: auto;
-  background-color: var(--bulma-scheme-main)
+  background-color: var(--bulma-scheme-main);
+}
+.item-row:not(:last-child) {
+  border-bottom: 1px solid #dbdbdb;
+  margin-bottom: 1rem;
 }
 </style>
