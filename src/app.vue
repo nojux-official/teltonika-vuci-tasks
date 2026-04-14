@@ -59,11 +59,12 @@ export default {
       recentNetworkEventsChecked: true,
       recentSystemEventsChecked: true,
       
-      cpu_percent: 0,
+      cpu_percent: '50',
       uptime: 0,
       localtime: new Date(),
       memory_percent: 0,
-      flash_percent: 0
+      flash_percent: 0,
+      firmware_version: ''
     };
   },
   
@@ -75,6 +76,8 @@ export default {
   },
   mounted() {
     this.fetchSystemData();
+    // Refresh every 5 seconds
+    setInterval(() => this.fetchSystemData(), 5000);
   },
   methods: {
 
@@ -82,12 +85,44 @@ export default {
       return item.value;
     },
 
-    fetchSystemData(){
-      const { hostname, model, system, release, kernel, localtime, uptime, memory } = this.$System.getInfo();
-      this.uptime = uptime;
-      this.localtime = localtime;
-      this.memory_percent = memory.percent;
-      this.flash_percent = memory.flash_percent;
+   async fetchSystemData() {  
+    
+    const { hostname, model, system, release, kernel, localtime, uptime, memory } = await this.$system.getInfo();  
+      
+    // const cpuTimes = await this.$rpc.call('system', 'cpu_time');  
+    // let cpuPercentage = 0;  
+      
+    // if (this.lastCPUTime) {  
+    //   const idle1 = this.lastCPUTime[3];  
+    //   const idle2 = cpuTimes[3];  
+        
+    //   let total1 = 0;  
+    //   let total2 = 0;  
+        
+    //   this.lastCPUTime.forEach(t => { total1 += t; });  
+    //   cpuTimes.forEach(t => { total2 += t; });  
+        
+    //   cpuPercentage = Math.floor(((total2 - total1 - (idle2 - idle1)) / (total2 - total1)) * 100);  
+    // }  
+      
+      
+    // const diskInfo = await this.$system.getDiskInfo();  
+      
+    // this.uptime = uptime;  
+    // this.cpu_percent = cpuPercentage;  
+    // this.localtime = localtime;  
+    // this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
+    // this.flash_percent = Math.floor((diskInfo.root.used / diskInfo.root.total) * 100);  
+    // this.firmware_version = release.revision;  
+
+    this.systemItems = [
+      { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '20', render: (item) => `CPU load: (${item.value}%)` },
+      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `Uptime: ${item.value}` },
+      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `Local Time: ${item.value}` },
+      { id: 4, type: 'bar', label: 'MEMORY USAGE', value: '70', render: (item) => `RAM: ${item.value}%` },
+      { id: 5, type: 'bar', label: '', value: '90', render: (item) => `FLASH: ${item.value}%` },
+      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: 'v1.0', render: (item) => `${item.value}` }
+    ];
     }
   }
 };
