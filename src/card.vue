@@ -21,8 +21,7 @@
             <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
           </div>
           <div v-else class="is-flex is-justify-content-space-between is-align-items-center">
-            <span class="is-size-7 has-text-grey-light">{{ item.label }}</span>
-            <span class="is-size-7 has-text-info">{{ item.value }}</span>
+            <span class="is-size-7 has-text-info">{{ item.render(item) }}</span>
           </div>
         </div>
       </div>
