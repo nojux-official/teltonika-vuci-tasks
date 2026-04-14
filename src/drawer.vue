@@ -49,8 +49,9 @@ export default {
 .drawer {
   margin: 0;
   padding: 5px;
-  width: 200px;
+  width: fit-content;
   height: 100%;
+  flex-shrink: 0;
   /* background-color: lightblue; */
 }
 </style>
