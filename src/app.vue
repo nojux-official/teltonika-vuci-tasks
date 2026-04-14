@@ -28,8 +28,8 @@ export default {
         { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '80', render: (item) => `CPU load: (${item.value}%)` },
         { id: 2, type: 'text', label: 'Uptime', value: '5 days', render: (item) => `Uptime: ${item.value}` },
         { id: 3, type: 'text', label: 'Local Time', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
-        { id: 4, type: 'bar', label: 'Memory Usage', value: '60', render: (item) => `Memory Usage: ${item.value}%` },
-        { id: 5, type: 'bar', label: 'Flash usage', value: '40', render: (item) => `Flash Usage: ${item.value}%` },
+        { id: 4, type: 'bar', label: 'Memory Usage', value: '60', render: (item) => `RAM: ${item.value}%` },
+        { id: 5, type: 'bar', label: 'Flash usage', value: '40', render: (item) => `FLASH: ${item.value}%` },
         { id: 6, type: 'text', label: 'Firmware Version', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
       ],
       lanItems: [

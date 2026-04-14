@@ -15,13 +15,14 @@
             class="pb-3 item-row">
           <div v-if="item.type === 'bar'">
             <div class="is-flex is-justify-content-space-between is-align-items-center mb-2">
-              <span class="is-size-7 has-text-grey-light">{{ item.label }}</span>
-              <span class="is-size-7 has-text-info">{{ item.render(item) }}</span>
+              <span class="is-size-7 has-text-dark">{{ item.label }}</span>
+              <span class="is-size-7 has-text-link">{{ item.render(item) }}</span>
             </div>
             <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
           </div>
           <div v-else class="is-flex is-justify-content-space-between is-align-items-center">
-            <span class="is-size-7 has-text-info">{{ item.render(item) }}</span>
+            <span class="is-size-7 has-text-dark">{{ item.label }}</span>
+            <span class="is-size-7 has-text-grey-light">{{ item.render(item) }}</span>
           </div>
         </div>
       </div>
@@ -71,7 +72,7 @@ export default {
   background-color: var(--bulma-scheme-main);
 }
 .item-row:not(:last-child) {
-  border-bottom: 1px solid #dbdbdb;
+  border-bottom: 1px solid #c5c5c5;
   margin-bottom: 1rem;
 }
 </style>
