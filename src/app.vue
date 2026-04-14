@@ -65,7 +65,7 @@ export default {
       memory_percent: 0,
       flash_percent: 0,
       firmware_version: '',
-      lastCPUTime: null
+      lastCPUTime: null,
     };
   },
   
@@ -77,7 +77,13 @@ export default {
   },
   mounted() {
     this.fetchSystemData();
-    setInterval(() => this.fetchSystemData(), 5000);
+
+    this.fetchNetworkEvents();
+    this.fetchSystemEvents();
+
+    setInterval(() => {
+      this.fetchSystemData();
+    }, 5000);
 
   },
   methods: {
@@ -131,6 +137,38 @@ export default {
       { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
       { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: this.firmware_version, render: (item) => `${item.value}` }
     ];
+    },
+
+    async fetchNetworkEvents(){
+      const events = await this.$log.get({   
+        table: 'NETWORK',   
+        limit: 5,   
+      })
+
+      console.log('Fetched network events:', events);
+
+      this.recentNetworkEvents = events.map(event => ({
+        label: new Date(event.time * 1000).toLocaleString('lt'),
+        value: event.message,
+        render: (item) => `${item.value}`
+      })); 
+
+      this.recentNetworkEvents = [];
+    },
+
+    async fetchSystemEvents(){
+      const events = await this.$log.get({   
+        table: 'SYSTEM',   
+        limit: 5,   
+      })
+
+      console.log('Fetched system events:', events);
+
+      this.recentSystemEvents = events.map(event => ({
+        label: new Date(event.time * 1000).toLocaleString('lt'),
+        value: event.message,
+        render: (item) => `${item.value}`
+      })); 
     }
   }
 };
