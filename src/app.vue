@@ -76,8 +76,7 @@ export default {
   },
   mounted() {
     this.fetchSystemData();
-    // Refresh every 5 seconds
-    // setInterval(() => this.fetchSystemData(), 5000);
+    setInterval(() => this.fetchSystemData(), 5000);
 
   },
   methods: {
