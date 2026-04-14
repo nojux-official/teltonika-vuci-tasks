@@ -1,5 +1,7 @@
 <template>
-    <aside class="menu drawer">
+    <div class="drawer-wrapper">
+      <button class="toggle-btn" @click="toggleDrawer" title="Toggle drawer">☰</button>
+      <aside class="menu drawer" v-show="isOpen">
         <p class="menu-label">Cards</p>
         <ul class="menu-list">
         <li><label>
@@ -19,6 +21,7 @@
         </label></li>
       </ul>
       </aside>
+    </div>
 </template>
 
 <script>
@@ -32,6 +35,7 @@ export default {
       wan_checked: true,
       recent_network_events_checked: true,
       recent_system_events_checked: true,
+      isOpen: false,
     };
   },
   props: {
@@ -39,12 +43,37 @@ export default {
   computed: {
   },
   methods: {
+    toggleDrawer() {
+      this.isOpen = !this.isOpen;
+    }
   }
 };
 </script>
 
 <style>
 @import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
+
+.drawer-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.toggle-btn {
+  margin-top: 5px;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.toggle-btn:hover {
+  background: #e8e8e8;
+}
 
 .drawer {
   margin: 0;
