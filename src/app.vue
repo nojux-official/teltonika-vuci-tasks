@@ -1,13 +1,19 @@
 <template>
   <div class="app box">
     
-    <Drawer></Drawer>
+    <Drawer
+      @update:systemChecked="systemChecked = $event"
+      @update:lanChecked="lanChecked = $event"
+      @update:wanChecked="wanChecked = $event"
+      @update:recentNetworkEventsChecked="recentNetworkEventsChecked = $event"
+      @update:recentSystemEventsChecked="recentSystemEventsChecked = $event"
+    ></Drawer>
     <div class="content flexbox container">
-      <Card :title="'SYSTEM'" :items="systemItems"></Card>
-      <Card :title="'LAN'" :items="lanItems"></Card>
-      <Card :title="'WAN'" :items="wanItems"></Card>
-      <Card :title="'RECENT NETWORK EVENTS'" :items="recentNetworkEvents"></Card>
-      <Card :title="'RECENT SYSTEM EVENTS'" :items="recentSystemEvents"></Card>
+      <Card :title="'SYSTEM'" :items="systemItems" v-show="systemChecked"></Card>
+      <Card :title="'LAN'" :items="lanItems" v-show="lanChecked"></Card>
+      <Card :title="'WAN'" :items="wanItems" v-show="wanChecked"></Card>
+      <Card :title="'RECENT NETWORK EVENTS'" :items="recentNetworkEvents" v-show="recentNetworkEventsChecked"></Card>
+      <Card :title="'RECENT SYSTEM EVENTS'" :items="recentSystemEvents" v-show="recentSystemEventsChecked"></Card>
     </div>
   </div>
 </template>
@@ -45,7 +51,13 @@ export default {
       ],
       recentSystemEvents: [
         { id: 1, type: 'text', label: new Date().toLocaleString('lt'), value: 'System rebooted', render: (item) => `${item.value}` } 
-      ]
+      ],
+
+      systemChecked: true,
+      lanChecked: true,
+      wanChecked: true,
+      recentNetworkEventsChecked: true,
+      recentSystemEventsChecked: true,
       
     };
   },
