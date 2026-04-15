@@ -10,10 +10,10 @@
     ></Drawer>
     <draggable
       class="content flexbox"
-      v-model="cardOrder"
+      :list="cardOrder"
       v-bind="dragOptions"
       @start="drag = true"
-      @end="drag = false"
+      @end="dragEnd"
     >
       <Card
         v-for="cardKey in cardOrder"
@@ -41,7 +41,13 @@ export default {
   data() {
     return {
       drag: false,
-      cardOrder: ['system', 'lan', 'wan', 'recentNetworkEvents', 'recentSystemEvents'],
+      cardOrder: [
+        'system',
+        'lan',
+        'wan',
+        'recentNetworkEvents',
+        'recentSystemEvents'
+      ],
       systemItems: [
 
       ],
@@ -74,6 +80,9 @@ export default {
     }
   },
   mounted() {
+    !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
+    localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
+
     this.fetchSystemData();
 
     this.fetchNetworkEvents();
@@ -84,6 +93,7 @@ export default {
 
     setInterval(() => {
       this.fetchSystemData();
+
     }, 5000);
 
   },
@@ -124,6 +134,11 @@ export default {
 
     valueRenderer(item) {
       return item.value;
+    },
+
+    dragEnd() {
+      this.drag = false;
+      localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     },
 
    async fetchSystemData() {  
