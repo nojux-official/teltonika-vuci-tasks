@@ -152,8 +152,9 @@ export default {
       // console.log('LAN interface (br-lan):', deb);
 
       const lanInterface = networkData.find(iface => iface.name === 'lan').status.interface || 'Unknown';
-      const lanIP = networkData.find(iface => iface.name === 'lan').status['ipv4-address'][0].address || 'Unknown';
-      const lanMask = networkData.find(iface => iface.name === 'lan').status['ipv4-address'][0].mask || 'Unknown';
+      const lanIpData = networkData.find(iface => iface.name === 'lan').status['ipv4-address'];
+      const lanIP = (lanIpData && lanIpData.length > 0) ? lanIpData[0].address : 'Unknown';
+      const lanMask = (lanIpData && lanIpData.length > 0) ? lanIpData[0].mask : 'Unknown';
       const lanDevice = networkData.find(iface => iface.name === 'lan').status.device || 'Unknown';
 
       // console.log('LAN Interface:', lanIP);
