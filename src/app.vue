@@ -2,11 +2,9 @@
   <div class="app">
     
     <Drawer
-      @update:systemChecked="systemChecked = $event"
-      @update:lanChecked="lanChecked = $event"
-      @update:wanChecked="wanChecked = $event"
-      @update:recentNetworkEventsChecked="recentNetworkEventsChecked = $event"
-      @update:recentSystemEventsChecked="recentSystemEventsChecked = $event"
+      :orderedCards="cardOrder"
+      :checkedCards="checkedCards"
+      @update:partChecked="handlePartChecked"
     ></Drawer>
     <draggable
       class="content flexbox"
@@ -61,11 +59,13 @@ export default {
       recentSystemEvents: [
       ],
 
-      systemChecked: true,
-      lanChecked: true,
-      wanChecked: true,
-      recentNetworkEventsChecked: true,
-      recentSystemEventsChecked: true,
+      checkedCards: {
+        system: true,
+        lan: true,
+        wan: true,
+        recentNetworkEvents: true,
+        recentSystemEvents: true
+      }
       
     };
   },
@@ -82,6 +82,9 @@ export default {
   mounted() {
     !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
+    
+    !localStorage.getItem('checkedCards') && localStorage.setItem('checkedCards', JSON.stringify(this.checkedCards));
+    localStorage.getItem('checkedCards') && (this.checkedCards = JSON.parse(localStorage.getItem('checkedCards')));
 
     this.fetchSystemData();
 
@@ -122,14 +125,12 @@ export default {
     },
 
     getCardVisibility(cardKey) {
-      const visibilityMap = {
-        system: this.systemChecked,
-        lan: this.lanChecked,
-        wan: this.wanChecked,
-        recentNetworkEvents: this.recentNetworkEventsChecked,
-        recentSystemEvents: this.recentSystemEventsChecked
-      };
-      return visibilityMap[cardKey];
+      return this.checkedCards[cardKey];
+    },
+
+    handlePartChecked(cardKey, isChecked) {
+      this.$set(this.checkedCards, cardKey, isChecked);
+      localStorage.setItem('checkedCards', JSON.stringify(this.checkedCards));
     },
 
     valueRenderer(item) {

@@ -4,20 +4,12 @@
       <aside class="menu drawer" v-show="isOpen">
         <p class="menu-label">Cards</p>
         <ul class="menu-list">
-        <li><label>
-          <input type="checkbox" id="system_check" v-model="system_checked" @change="$emit('update:systemChecked', $event.target.checked)"> <span>System</span>
-        </label></li>
-        <li><label>
-          <input type="checkbox" id="lan_check" v-model="lan_checked" @change="$emit('update:lanChecked', $event.target.checked)"> <span>LAN</span>
-        </label></li>
-        <li><label>
-          <input type="checkbox" id="wan_check" v-model="wan_checked" @change="$emit('update:wanChecked', $event.target.checked)"> <span>WAN</span>
-        </label></li>
-        <li><label>
-          <input type="checkbox" id="recent_network_check" v-model="recent_network_events_checked" @change="$emit('update:recentNetworkEventsChecked', $event.target.checked)"> <span>Recent network events</span>
-        </label></li>
-        <li><label>
-          <input type="checkbox" id="recent_system_check" v-model="recent_system_events_checked" @change="$emit('update:recentSystemEventsChecked', $event.target.checked)"> <span>Recent system events</span>
+
+        <li v-for="card in orderedCards" :key="card"><label>
+          <input type="checkbox" :id="`${card}_check`"
+            :checked="checkedCards[card]"
+            @change="$emit('update:partChecked', card, $event.target.checked)"> 
+            <span>{{ card }}</span>
         </label></li>
       </ul>
       </aside>
@@ -30,17 +22,20 @@ export default {
   name: 'Drawer',
   data() {
     return {
-      system_checked: true,
-      lan_checked: true,
-      wan_checked: true,
-      recent_network_events_checked: true,
-      recent_system_events_checked: true,
       isOpen: false,
     };
   },
   props: {
+    orderedCards: {
+      type: Array,
+      default: () => []
+    },
+    checkedCards: {
+      type: Object,
+      default: () => ({})
+    }
   },
-  emits: ['update:systemChecked', 'update:lanChecked', 'update:wanChecked', 'update:recentNetworkEventsChecked', 'update:recentSystemEventsChecked'],
+  emits: ['update:partChecked'],
   computed: {
   },
   methods: {
