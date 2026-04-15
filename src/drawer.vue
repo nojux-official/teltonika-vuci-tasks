@@ -28,17 +28,54 @@
 
 export default {
   name: 'Drawer',
+  props: {
+    systemChecked: {
+      type: Boolean,
+      default: true
+    },
+    lanChecked: {
+      type: Boolean,
+      default: true
+    },
+    wanChecked: {
+      type: Boolean,
+      default: true
+    },
+    recentNetworkEventsChecked: {
+      type: Boolean,
+      default: true
+    },
+    recentSystemEventsChecked: {
+      type: Boolean,
+      default: true
+    }
+  },
   data() {
     return {
-      system_checked: true,
-      lan_checked: true,
-      wan_checked: true,
-      recent_network_events_checked: true,
-      recent_system_events_checked: true,
+      system_checked: this.systemChecked,
+      lan_checked: this.lanChecked,
+      wan_checked: this.wanChecked,
+      recent_network_events_checked: this.recentNetworkEventsChecked,
+      recent_system_events_checked: this.recentSystemEventsChecked,
       isOpen: false,
     };
   },
-  props: {
+  watch: {
+    systemChecked(newVal) {
+      this.system_checked = newVal;
+    },
+    lanChecked(newVal) {
+      this.lan_checked = newVal;
+    },
+    wanChecked(newVal) {
+      this.wan_checked = newVal;
+    },
+    recentNetworkEventsChecked(newVal) {
+      this.recent_network_events_checked = newVal;
+    },
+    recentSystemEventsChecked(newVal) {
+      this.recent_system_events_checked = newVal;
+    }
   },
   emits: ['update:systemChecked', 'update:lanChecked', 'update:wanChecked', 'update:recentNetworkEventsChecked', 'update:recentSystemEventsChecked'],
   computed: {

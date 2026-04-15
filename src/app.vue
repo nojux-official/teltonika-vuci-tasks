@@ -2,6 +2,11 @@
   <div class="app">
     
     <Drawer
+      :systemChecked="systemChecked"
+      :lanChecked="lanChecked"
+      :wanChecked="wanChecked"
+      :recentNetworkEventsChecked="recentNetworkEventsChecked"
+      :recentSystemEventsChecked="recentSystemEventsChecked"
       @update:systemChecked="systemChecked = $event"
       @update:lanChecked="lanChecked = $event"
       @update:wanChecked="wanChecked = $event"
@@ -79,9 +84,28 @@ export default {
       };
     }
   },
+  watch: {
+    systemChecked(newVal) {
+      this.saveCheckedStates();
+    },
+    lanChecked(newVal) {
+      this.saveCheckedStates();
+    },
+    wanChecked(newVal) {
+      this.saveCheckedStates();
+    },
+    recentNetworkEventsChecked(newVal) {
+      this.saveCheckedStates();
+    },
+    recentSystemEventsChecked(newVal) {
+      this.saveCheckedStates();
+    }
+  },
   mounted() {
     !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
+
+    this.loadCheckedStates();
 
     this.fetchSystemData();
 
@@ -139,6 +163,29 @@ export default {
     dragEnd() {
       this.drag = false;
       localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
+    },
+
+    saveCheckedStates() {
+      const checkedStates = {
+        systemChecked: this.systemChecked,
+        lanChecked: this.lanChecked,
+        wanChecked: this.wanChecked,
+        recentNetworkEventsChecked: this.recentNetworkEventsChecked,
+        recentSystemEventsChecked: this.recentSystemEventsChecked
+      };
+      localStorage.setItem('cardCheckedStates', JSON.stringify(checkedStates));
+    },
+
+    loadCheckedStates() {
+      const saved = localStorage.getItem('cardCheckedStates');
+      if (saved) {
+        const checkedStates = JSON.parse(saved);
+        this.systemChecked = checkedStates.systemChecked;
+        this.lanChecked = checkedStates.lanChecked;
+        this.wanChecked = checkedStates.wanChecked;
+        this.recentNetworkEventsChecked = checkedStates.recentNetworkEventsChecked;
+        this.recentSystemEventsChecked = checkedStates.recentSystemEventsChecked;
+      }
     },
 
    async fetchSystemData() {  
