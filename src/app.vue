@@ -1,5 +1,5 @@
 <template>
-  <div class="app box">
+  <div class="app">
     
     <Drawer
       @update:systemChecked="systemChecked = $event"
@@ -8,7 +8,7 @@
       @update:recentNetworkEventsChecked="recentNetworkEventsChecked = $event"
       @update:recentSystemEventsChecked="recentSystemEventsChecked = $event"
     ></Drawer>
-    <div class="content flexbox container">
+    <div class="content flexbox">
       <Card :title="'SYSTEM'" :items="systemItems" v-show="systemChecked"></Card>
       <Card :title="'LAN'" :items="lanItems" v-show="lanChecked"></Card>
       <Card :title="'WAN'" :items="wanItems" v-show="wanChecked"></Card>
@@ -136,7 +136,7 @@ export default {
       { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: this.cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
       { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `${item.value}` },
       { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `${item.value}` },
-      { id: 4, type: 'bar', label: 'MEMORY USAGE', value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
+      { id: 4, type: 'bar', label: 'MEMORY USAGE', skip_break: true, value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
       { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
       { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: this.firmware_version, render: (item) => `${item.value}` }
     ];
@@ -229,7 +229,7 @@ export default {
 .app {
   display: flex;
   width: 100%;
-  height: 100%;
+  height: max-content;
   padding: 0;
 }
 
@@ -246,6 +246,8 @@ export default {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: normal;
   gap: 10px;
 }
 </style>

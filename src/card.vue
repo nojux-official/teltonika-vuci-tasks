@@ -1,5 +1,5 @@
 <template>
-  <div class="card box" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
+  <div class="card" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
     <div class="card-header">
       <p class="card-header-title is-5">{{ title }}</p>
       <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id" class="card-header-icon">
@@ -12,7 +12,7 @@
     <div class="card-content">
       <div class="content">
         <div v-for="item in items" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id"
-            class="pb-3 item-row">
+            :class="{ 'pb-3': true, 'item-row': !item.skip_break }">
           <div v-if="item.type === 'bar'">
             <div class="is-flex is-justify-content-space-between is-align-items-center mb-2">
               <span class="is-size-7 has-text-dark">{{ item.label }}</span>
