@@ -39,11 +39,11 @@ export default {
         { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
       ],
       lanItems: [
-        { id: 1, type: 'text', label: 'TYPE', value: 'LAN', render: (item) => `${item.value}` },
+        { id: 1, type: 'text', label: 'TYPE', value: 'Wired (br-lan)', render: (item) => `${item.value}` },
         { id: 2, type: 'text', label: 'LAN IP', value: '192.168.1.1', render: (item) => `LAN IP: ${item.value}` }
       ],
       wanItems: [
-        { id: 1, type: 'text', label: 'TYPE', value: 'WAN', render: (item) => `${item.value}` },
+        { id: 1, type: 'text', label: 'TYPE', value: 'Wired (eth0)', render: (item) => `${item.value}` },
         { id: 2, type: 'text', label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
       ],
       recentNetworkEvents: [
@@ -140,20 +140,21 @@ export default {
     },
 
     async fetchNetworkEvents(){
-      const events = await this.$log.get({   
-        table: 'NETWORK',   
-        limit: 5,   
+      const events = await this.$log.get({
+        table: 'NETWORK',
+        limit: 5,
+        order: 'DESC'
       })
 
       console.log('Fetched network events:', events);
 
-      this.recentNetworkEvents = events.map(event => ({
-        label: new Date(event.time * 1000).toLocaleString('lt'),
-        value: event.message,
+      this.recentNetworkEvents = events.log.map(event => ({
+        label: new Date(event.TIME * 1000).toLocaleString('lt'),
+        value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
 
-      this.recentNetworkEvents = [];
+      console.log('Formatted recent network events:', this.recentNetworkEvents);
     },
 
     async fetchSystemEvents(){
@@ -164,11 +165,12 @@ export default {
 
       console.log('Fetched system events:', events);
 
-      this.recentSystemEvents = events.map(event => ({
-        label: new Date(event.time * 1000).toLocaleString('lt'),
-        value: event.message,
+      this.recentSystemEvents = events.log.map(event => ({
+        label: new Date(event.TIME * 1000).toLocaleString('lt'),
+        value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
+      console.log('Formatted recent system events:', this.recentSystemEvents);
     }
   }
 };
