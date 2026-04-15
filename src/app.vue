@@ -15,7 +15,6 @@
       @start="drag = true"
       @end="drag = false"
     >
-      <transition-group type="transition" :name="!drag ? 'card-flip' : null">
         <Card
           v-for="cardKey in cardOrder"
           v-show="getCardVisibility(cardKey)"
@@ -23,7 +22,6 @@
           :title="getCardTitle(cardKey)"
           :items="getCardItems(cardKey)"
         ></Card>
-      </transition-group>
     </draggable>
   </div>
 </template>
@@ -73,13 +71,6 @@ export default {
       recentNetworkEventsChecked: true,
       recentSystemEventsChecked: true,
       
-      cpu_percent: 0,
-      uptime: 0,
-      localtime: new Date(),
-      memory_percent: 0,
-      flash_percent: 0,
-      firmware_version: '',
-      lastCPUTime: null,
     };
   },
   
