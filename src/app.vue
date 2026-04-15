@@ -158,24 +158,24 @@ export default {
       
     const diskInfo = await this.$system.getDiskInfo();  
       
-    let cpu_percent = cpuPercentage;
-    uptime = '%t'.format(uptime);  
-    localtime = new Date(localtime * 1000).toLocaleString('lt');  
-    this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
+    const cpu_percent = cpuPercentage;
+    const localtime_format = new Date(localtime * 1000).toLocaleString('lt');  
+    const uptime_format = '%t'.format(uptime);
+    const memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
     
     console.log('diskInfo.root:', diskInfo.root);
     const total = Math.abs(diskInfo.root.total);
     const used = Math.abs(diskInfo.root.used);
-    let flash_percent = Math.floor((used / total) * 100);
-    let firmware_version = release.revision;
+    const flash_percent = Math.floor((used / total) * 100);
+    const firmware_version = release.revision;
     
 
     console.log('Fetched system data:', { hostname, model, system, release, kernel, localtime, uptime, memory });
 
     this.systemItems = [
       { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
-      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: uptime, render: (item) => `${item.value}` },
-      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: localtime, render: (item) => `${item.value}` },
+      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: uptime_format, render: (item) => `${item.value}` },
+      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: localtime_format, render: (item) => `${item.value}` },
       { id: 4, type: 'bar', label: 'MEMORY USAGE', skip_break: true, value: memory_percent, render: (item) => `RAM: ${item.value}%` },
       { id: 5, type: 'bar', label: '', value: flash_percent, render: (item) => `FLASH: ${item.value}%` },
       { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: firmware_version, render: (item) => `${item.value}` }
