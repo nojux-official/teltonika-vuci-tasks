@@ -89,9 +89,6 @@ export default {
     dragOptions() {
       return {
         animation: 200,
-        group: 'cards',
-        disabled: false,
-        ghostClass: 'ghost'
       };
     }
   },
@@ -168,30 +165,29 @@ export default {
       cpuPercentage = Math.floor(((total2 - total1 - (idle2 - idle1)) / (total2 - total1)) * 100);  
     }  
       
-      
     const diskInfo = await this.$system.getDiskInfo();  
       
-    this.cpu_percent = cpuPercentage;  
-    this.uptime = '%t'.format(uptime);  
-    this.localtime = new Date(localtime * 1000).toLocaleString('lt');  
+    let cpu_percent = cpuPercentage;
+    uptime = '%t'.format(uptime);  
+    localtime = new Date(localtime * 1000).toLocaleString('lt');  
     this.memory_percent = Math.floor(((memory.total - memory.free) / memory.total) * 100);  
     
     console.log('diskInfo.root:', diskInfo.root);
     const total = Math.abs(diskInfo.root.total);
     const used = Math.abs(diskInfo.root.used);
-    this.flash_percent = Math.floor((used / total) * 100);  
-    this.firmware_version = release.revision;  
-    this.lastCPUTime = cpuTimes;
+    let flash_percent = Math.floor((used / total) * 100);
+    let firmware_version = release.revision;
+    
 
     console.log('Fetched system data:', { hostname, model, system, release, kernel, localtime, uptime, memory });
 
     this.systemItems = [
-      { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: this.cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
-      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: this.uptime, render: (item) => `${item.value}` },
-      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: this.localtime, render: (item) => `${item.value}` },
-      { id: 4, type: 'bar', label: 'MEMORY USAGE', skip_break: true, value: this.memory_percent, render: (item) => `RAM: ${item.value}%` },
-      { id: 5, type: 'bar', label: '', value: this.flash_percent, render: (item) => `FLASH: ${item.value}%` },
-      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: this.firmware_version, render: (item) => `${item.value}` }
+      { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
+      { id: 2, type: 'text', label: 'ROUTER UPTIME', value: uptime, render: (item) => `${item.value}` },
+      { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: localtime, render: (item) => `${item.value}` },
+      { id: 4, type: 'bar', label: 'MEMORY USAGE', skip_break: true, value: memory_percent, render: (item) => `RAM: ${item.value}%` },
+      { id: 5, type: 'bar', label: '', value: flash_percent, render: (item) => `FLASH: ${item.value}%` },
+      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: firmware_version, render: (item) => `${item.value}` }
     ];
     },
 
@@ -199,10 +195,7 @@ export default {
       await this.$network.load();
       const networkData = await this.$network.getInterfaces()
 
-      // console.log('Fetched LAN data:', lanInfo);
       console.log('Fetched network interfaces:', networkData);
-      // const deb = networkData.find(iface => iface.name === 'lan');
-      // console.log('LAN interface (br-lan):', deb);
 
       const lanInterface = networkData.find(iface => iface.name === 'lan').status.interface || 'Unknown';
       const lanIpData = networkData.find(iface => iface.name === 'lan').status['ipv4-address'];
@@ -210,7 +203,6 @@ export default {
       const lanMask = (lanIpData && lanIpData.length > 0) ? lanIpData[0].mask : 'Unknown';
       const lanDevice = networkData.find(iface => iface.name === 'lan').status.device || 'Unknown';
 
-      // console.log('LAN Interface:', lanIP);
 
       this.lanItems = [
         { id: 1, type: 'text', label: 'TYPE', value: `${lanInterface} (${lanDevice})`, render: (item) => `${item.value}` },
@@ -224,7 +216,6 @@ export default {
       
       const deb = networkData.find(iface => iface.name === 'wan');
       console.log('WAN interface:', deb);
-
 
       const wanInterface = networkData.find(iface => iface.name === 'wan').status.interface || 'Unknown';
       const wanIpData = networkData.find(iface => iface.name === 'wan').status['ipv4-address'];
@@ -253,8 +244,6 @@ export default {
         value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
-
-      // console.log('Formatted recent network events:', this.recentNetworkEvents);
     },
 
     async fetchSystemEvents(){
@@ -270,7 +259,6 @@ export default {
         value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
-      // console.log('Formatted recent system events:', this.recentSystemEvents);
     }
   }
 };
@@ -291,8 +279,6 @@ export default {
   margin: 0;
   height: 100%;
   flex: 1;
-
-  /* background-color: rgb(222, 222, 190); */
 }
 
 .flexbox {
