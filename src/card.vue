@@ -27,8 +27,8 @@
             <span class="is-size-7 has-text-grey-light">{{ item.render(item) }}</span>
           </div>
         </div>
-        <div v-if="items.length === 0 " class="has-text-centered has-text-grey-light py-5" :class="colors[Math.floor(Math.random() * colors.length)]">
-          Loading...
+        <div v-if="items.length === 0 " class="has-text-centered has-text-grey-light py-5">
+          <span class="" :class="text_colors[Math.floor(Math.random() * text_colors.length)]">Loading...</span>
         </div>
       </div>
     </div>
@@ -53,6 +53,9 @@ export default {
     return {
       colors:[
         'is-primary', 'is-link', 'is-info', 'is-success', 'is-warning', 'is-danger'
+      ],
+      text_colors:[
+        'has-text-primary', 'has-text-link', 'has-text-info', 'has-text-success', 'has-text-warning', 'has-text-danger'
       ]
     }
   },
