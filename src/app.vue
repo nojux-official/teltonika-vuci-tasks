@@ -15,13 +15,13 @@
       @start="drag = true"
       @end="drag = false"
     >
-        <Card
-          v-for="cardKey in cardOrder"
-          v-show="getCardVisibility(cardKey)"
-          :key="cardKey"
-          :title="getCardTitle(cardKey)"
-          :items="getCardItems(cardKey)"
-        ></Card>
+      <Card
+        v-for="cardKey in cardOrder"
+        v-show="getCardVisibility(cardKey)"
+        :key="cardKey"
+        :title="getCardTitle(cardKey)"
+        :items="getCardItems(cardKey)"
+      ></Card>
     </draggable>
   </div>
 </template>

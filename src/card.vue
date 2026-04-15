@@ -70,6 +70,7 @@ export default {
 <style>
 .card {
   margin: 10px;
+  margin-bottom: inherit;
   width: 300px;
   cursor: move;
   user-select: none;
