@@ -43,22 +43,16 @@ export default {
       drag: false,
       cardOrder: ['system', 'lan', 'wan', 'recentNetworkEvents', 'recentSystemEvents'],
       systemItems: [
-        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
-        // { id: 2, type: 'bar', label: 'CPU Usage', render: (item) => `Loading` }
 
       ],
       lanItems: [
-        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
 
       ],
       wanItems: [
-        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
       recentNetworkEvents: [
-        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
       recentSystemEvents: [
-        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
 
       systemChecked: true,
@@ -80,8 +74,6 @@ export default {
     }
   },
   mounted() {
-    setTimeout(() => {
-      
     this.fetchSystemData();
 
     this.fetchNetworkEvents();
@@ -89,7 +81,6 @@ export default {
 
     this.fetchLanData();
     this.fetchWanData();
-    }, 1000);
 
     setInterval(() => {
       this.fetchSystemData();

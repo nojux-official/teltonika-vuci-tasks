@@ -27,8 +27,8 @@
             <span class="is-size-7 has-text-grey-light">{{ item.render(item) }}</span>
           </div>
         </div>
-        <div v-if="items.length === 0 " class="has-text-centered has-text-grey-light py-5">
-          No data available
+        <div v-if="items.length === 0 " class="has-text-centered has-text-grey-light py-5" :class="colors[Math.floor(Math.random() * colors.length)]">
+          Loading...
         </div>
       </div>
     </div>
