@@ -1,7 +1,7 @@
 <template>
     <div class="drawer-wrapper">
       <button class="toggle-btn" @click="toggleDrawer" title="Toggle drawer">☰</button>
-      <aside class="menu drawer" v-show="isOpen">
+      <aside class="menu drawer box" v-show="isOpen">
         <p class="menu-label">Cards</p>
         <ul class="menu-list">
         <li><label>
@@ -55,6 +55,7 @@ export default {
 @import "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css";
 
 .drawer-wrapper {
+  margin-top: 10px;
   display: flex;
   align-items: flex-start;
   gap: 5px;
