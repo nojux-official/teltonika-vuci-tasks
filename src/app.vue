@@ -82,6 +82,7 @@ export default {
     this.fetchSystemEvents();
 
     this.fetchLanData();
+    this.fetchWanData();
 
     setInterval(() => {
       this.fetchSystemData();
@@ -163,6 +164,26 @@ export default {
       ];
     },
 
+    async fetchWanData() {
+      await this.$network.load();
+      const networkData = await this.$network.getInterfaces()
+      
+      const deb = networkData.find(iface => iface.name === 'wan');
+      console.log('WAN interface:', deb);
+
+
+      const wanInterface = networkData.find(iface => iface.name === 'wan').status.interface || 'Unknown';
+      const wanIpData = networkData.find(iface => iface.name === 'wan').status['ipv4-address'];
+      const wanIP = (wanIpData && wanIpData.length > 0) ? wanIpData[0].address : 'Unknown';
+      const wanMask = (wanIpData && wanIpData.length > 0) ? wanIpData[0].mask : 'Unknown';
+      const wanDevice = networkData.find(iface => iface.name === 'wan').status.device || 'Unknown';
+
+      this.wanItems = [
+        { id: 1, type: 'text', label: 'TYPE', value: `${wanInterface} (${wanDevice})`, render: (item) => `${item.value}` },
+        { id: 2, type: 'text', label: 'WAN IP', value: wanIP, mask: wanMask, render: (item) => `${item.value}/${item.mask}` },
+      ];
+
+    },
 
     async fetchNetworkEvents(){
       const events = await this.$log.get({
