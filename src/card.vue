@@ -5,7 +5,8 @@
       <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id" class="card-header-icon">
         <div v-if="item.type === 'bar'" class="is-flex is-flex-direction-column is-align-items-flex-end">
           <span class="is-size-7 has-text-link">{{ item.render(item) }}</span>
-          <progress class="progress is-link is-small mt-1" :value="item.value" max="100" style="width: 100px;"></progress>
+          <progress v-if="item.value !== undefined" class="progress is-link is-small mt-1" :value="item.value" max="100" style="width: 100px;"></progress>
+          <progress v-else class="progress is-link is-small mt-1" style="width: 100px;"></progress>
         </div>
       </div>
     </div>
@@ -18,12 +19,16 @@
               <span class="is-size-7 has-text-dark">{{ item.label }}</span>
               <span class="is-size-7 has-text-link">{{ item.render(item) }}</span>
             </div>
-            <progress class="progress is-link is-small" :value="item.value" max="100"></progress>
+            <progress v-if="item.value !== undefined" class="progress is-link is-small" :value="item.value" max="100"></progress>
+            <progress v-else class="progress is-link is-small" :value="item.value" :class="colors[Math.floor(Math.random() * colors.length)]"></progress>
           </div>
           <div v-else class="is-flex is-justify-content-space-between is-align-items-center">
             <span class="is-size-7 has-text-dark">{{ item.label }}</span>
             <span class="is-size-7 has-text-grey-light">{{ item.render(item) }}</span>
           </div>
+        </div>
+        <div v-if="items.length === 0 " class="has-text-centered has-text-grey-light py-5">
+          No data available
         </div>
       </div>
     </div>
@@ -42,6 +47,18 @@ export default {
     items: {
       type: Array,
       default: () => []
+    }
+  },
+  data(){
+    return {
+      colors:[
+        'is-primary', 'is-link', 'is-info', 'is-success', 'is-warning', 'is-danger'
+      ]
+    }
+  },
+  methods: {
+    getRandomColor() {
+      return colors[Math.floor(Math.random() * colors.length)];
     }
   }
 };

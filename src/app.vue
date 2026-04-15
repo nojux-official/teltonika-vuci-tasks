@@ -43,26 +43,22 @@ export default {
       drag: false,
       cardOrder: ['system', 'lan', 'wan', 'recentNetworkEvents', 'recentSystemEvents'],
       systemItems: [
-        { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '0', render: (item) => `CPU load: (${item.value}%)` },
-        { id: 2, type: 'text', label: 'ROUTER UPTIME', value: '5 days', render: (item) => `Uptime: ${item.value}` },
-        { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: new Date().toLocaleTimeString(), render: (item) => `Local Time: ${item.value}` },
-        { id: 4, type: 'bar', label: 'MEMORY USAGE', value: '60', render: (item) => `RAM: ${item.value}%` },
-        { id: 5, type: 'bar', label: '', value: '40', render: (item) => `FLASH: ${item.value}%` },
-        { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: '1.0.0', render: (item) => `Firmware Version: ${item.value}` }
+        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
+        // { id: 2, type: 'bar', label: 'CPU Usage', render: (item) => `Loading` }
+
       ],
       lanItems: [
-        { id: 1, type: 'text', label: 'TYPE', value: 'Wired (br-lan)', render: (item) => `${item.value}` },
-        { id: 2, type: 'text', label: 'LAN IP', value: '192.168.1.1', render: (item) => `LAN IP: ${item.value}` }
+        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
+
       ],
       wanItems: [
-        { id: 1, type: 'text', label: 'TYPE', value: 'Wired (eth0)', render: (item) => `${item.value}` },
-        { id: 2, type: 'text', label: 'WAN IP', value: '192.165.10.5', render: (item) => `WAN IP: ${item.value}` }
+        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
       recentNetworkEvents: [
-        { id: 1, type: 'text', label: new Date().toLocaleString('lt'), value: 'Device connected to LAN', render: (item) => `${item.value}` }
+        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
       recentSystemEvents: [
-        { id: 1, type: 'text', label: new Date().toLocaleString('lt'), value: 'System rebooted', render: (item) => `${item.value}` } 
+        { id: 1, type: 'bar', label: '', value: undefined, render: (item) => `Loading` },
       ],
 
       systemChecked: true,
@@ -84,6 +80,8 @@ export default {
     }
   },
   mounted() {
+    setTimeout(() => {
+      
     this.fetchSystemData();
 
     this.fetchNetworkEvents();
@@ -91,6 +89,7 @@ export default {
 
     this.fetchLanData();
     this.fetchWanData();
+    }, 1000);
 
     setInterval(() => {
       this.fetchSystemData();
