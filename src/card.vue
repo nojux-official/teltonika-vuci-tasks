@@ -1,5 +1,5 @@
 <template>
-  <div class="card" draggable="true" @dragstart="onDragStart" @dragend="onDragEnd">
+  <div class="card">
     <div class="card-header">
       <p class="card-header-title is-5">{{ title }}</p>
       <div v-for="item in items" v-if="item.place && item.place === 'head'" :key="item.id" class="card-header-icon">
@@ -34,11 +34,6 @@
 
 export default {
   name: 'Card',
-  data() {
-    return {
-      isDragging: false
-    };
-  },
   props: {
     title: {
       type: String,
@@ -48,17 +43,6 @@ export default {
       type: Array,
       default: () => []
     }
-  },
-  computed: {
-  },
-  methods: {
-    onDragStart(event) {
-      this.isDragging = true;
-      event.dataTransfer.effectAllowed = 'move';
-    },
-    onDragEnd(event) {
-      this.isDragging = false;
-    }
   }
 };
 </script>
@@ -67,6 +51,8 @@ export default {
 .card {
   margin: 10px;
   width: 300px;
+  cursor: move;
+  user-select: none;
 }
 .card-content {
   background-color: var(--bulma-scheme-main);

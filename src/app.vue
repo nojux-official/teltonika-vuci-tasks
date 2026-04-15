@@ -8,28 +8,42 @@
       @update:recentNetworkEventsChecked="recentNetworkEventsChecked = $event"
       @update:recentSystemEventsChecked="recentSystemEventsChecked = $event"
     ></Drawer>
-    <div class="content flexbox">
-      <Card :title="'SYSTEM'" :items="systemItems" v-show="systemChecked"></Card>
-      <Card :title="'LAN'" :items="lanItems" v-show="lanChecked"></Card>
-      <Card :title="'WAN'" :items="wanItems" v-show="wanChecked"></Card>
-      <Card :title="'RECENT NETWORK EVENTS'" :items="recentNetworkEvents" v-show="recentNetworkEventsChecked"></Card>
-      <Card :title="'RECENT SYSTEM EVENTS'" :items="recentSystemEvents" v-show="recentSystemEventsChecked"></Card>
-    </div>
+    <draggable
+      class="content flexbox"
+      v-model="cardOrder"
+      v-bind="dragOptions"
+      @start="drag = true"
+      @end="drag = false"
+    >
+      <transition-group type="transition" :name="!drag ? 'card-flip' : null">
+        <Card
+          v-for="cardKey in cardOrder"
+          v-show="getCardVisibility(cardKey)"
+          :key="cardKey"
+          :title="getCardTitle(cardKey)"
+          :items="getCardItems(cardKey)"
+        ></Card>
+      </transition-group>
+    </draggable>
   </div>
 </template>
 
 <script>
 import Card from './card.vue';
 import Drawer from './drawer.vue';
+import draggable from 'vuedraggable';
 
 export default {
   name: 'App',
   components: {
     Drawer,
-    Card
+    Card,
+    draggable
   },
   data() {
     return {
+      drag: false,
+      cardOrder: ['system', 'lan', 'wan', 'recentNetworkEvents', 'recentSystemEvents'],
       systemItems: [
         { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: '0', render: (item) => `CPU load: (${item.value}%)` },
         { id: 2, type: 'text', label: 'ROUTER UPTIME', value: '5 days', render: (item) => `Uptime: ${item.value}` },
@@ -72,8 +86,14 @@ export default {
   props: {
   },
   computed: {
-  
-
+    dragOptions() {
+      return {
+        animation: 200,
+        group: 'cards',
+        disabled: false,
+        ghostClass: 'ghost'
+      };
+    }
   },
   mounted() {
     this.fetchSystemData();
@@ -90,6 +110,39 @@ export default {
 
   },
   methods: {
+
+    getCardTitle(cardKey) {
+      const titles = {
+        system: 'SYSTEM',
+        lan: 'LAN',
+        wan: 'WAN',
+        recentNetworkEvents: 'RECENT NETWORK EVENTS',
+        recentSystemEvents: 'RECENT SYSTEM EVENTS'
+      };
+      return titles[cardKey] || cardKey;
+    },
+
+    getCardItems(cardKey) {
+      const itemsMap = {
+        system: this.systemItems,
+        lan: this.lanItems,
+        wan: this.wanItems,
+        recentNetworkEvents: this.recentNetworkEvents,
+        recentSystemEvents: this.recentSystemEvents
+      };
+      return itemsMap[cardKey] || [];
+    },
+
+    getCardVisibility(cardKey) {
+      const visibilityMap = {
+        system: this.systemChecked,
+        lan: this.lanChecked,
+        wan: this.wanChecked,
+        recentNetworkEvents: this.recentNetworkEventsChecked,
+        recentSystemEvents: this.recentSystemEventsChecked
+      };
+      return visibilityMap[cardKey];
+    },
 
     valueRenderer(item) {
       return item.value;
@@ -249,5 +302,14 @@ export default {
   align-content: flex-start;
   align-items: normal;
   gap: 10px;
+}
+
+.card-flip-move {
+  transition: transform 0.5s;
+}
+
+.ghost {
+  opacity: 0.5;
+  background: #c8ebfb;
 }
 </style>
