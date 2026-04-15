@@ -81,6 +81,8 @@ export default {
     this.fetchNetworkEvents();
     this.fetchSystemEvents();
 
+    this.fetchLanData();
+
     setInterval(() => {
       this.fetchSystemData();
     }, 5000);
@@ -139,6 +141,29 @@ export default {
     ];
     },
 
+    async fetchLanData() {
+      await this.$network.load();
+      const networkData = await this.$network.getInterfaces()
+
+      // console.log('Fetched LAN data:', lanInfo);
+      console.log('Fetched network interfaces:', networkData);
+      // const deb = networkData.find(iface => iface.name === 'lan');
+      // console.log('LAN interface (br-lan):', deb);
+
+      const lanInterface = networkData.find(iface => iface.name === 'lan').status.interface || 'Unknown';
+      const lanIP = networkData.find(iface => iface.name === 'lan').status['ipv4-address'][0].address || 'Unknown';
+      const lanMask = networkData.find(iface => iface.name === 'lan').status['ipv4-address'][0].mask || 'Unknown';
+      const lanDevice = networkData.find(iface => iface.name === 'lan').status.device || 'Unknown';
+
+      // console.log('LAN Interface:', lanIP);
+
+      this.lanItems = [
+        { id: 1, type: 'text', label: 'TYPE', value: `${lanInterface} (${lanDevice})`, render: (item) => `${item.value}` },
+        { id: 2, type: 'text', label: 'LAN IP', value: lanIP, mask: lanMask, render: (item) => `${item.value}/${item.mask}` },
+      ];
+    },
+
+
     async fetchNetworkEvents(){
       const events = await this.$log.get({
         table: 'NETWORK',
@@ -154,7 +179,7 @@ export default {
         render: (item) => `${item.value}`
       })); 
 
-      console.log('Formatted recent network events:', this.recentNetworkEvents);
+      // console.log('Formatted recent network events:', this.recentNetworkEvents);
     },
 
     async fetchSystemEvents(){
@@ -170,7 +195,7 @@ export default {
         value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
-      console.log('Formatted recent system events:', this.recentSystemEvents);
+      // console.log('Formatted recent system events:', this.recentSystemEvents);
     }
   }
 };
