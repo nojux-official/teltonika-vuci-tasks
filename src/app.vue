@@ -102,6 +102,9 @@ export default {
     }
   },
   mounted() {
+    document.documentElement.setAttribute('lang', 'en');
+    document.documentElement.setAttribute('data-theme', 'light');
+    
     !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
 
