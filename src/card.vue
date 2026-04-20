@@ -12,7 +12,7 @@
     </div>
     <div class="card-content">
       <div class="content">
-        <div v-for="item in items.slice(0, 4)" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id"
+        <div v-for="item in bodyItems" :key="item.id"
             :class="{ 'pb-3': true, 'item-row': !item.skip_break }">
           <div v-if="item.type === 'bar'">
             <div class="is-flex is-justify-content-space-between is-align-items-center mb-2">
@@ -58,6 +58,13 @@ export default {
       text_colors:[
         'has-text-primary', 'has-text-link', 'has-text-info', 'has-text-success', 'has-text-warning', 'has-text-danger'
       ]
+    }
+  },
+  computed: {
+    bodyItems() {
+      return this.items.filter(item => {
+        return !item.place || item.place !== 'head';
+      }).slice(0, 4);
     }
   },
   watch: {
