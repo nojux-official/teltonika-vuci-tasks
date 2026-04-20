@@ -219,6 +219,12 @@ export default {
         ];
       } else {
         this.cardOrder = storedOrder;
+        
+        if(this.cardOrder.includes('system') === false) this.cardOrder.unshift('system');
+        if(this.cardOrder.includes('lan') === false) this.cardOrder.unshift('lan');
+        if(this.cardOrder.includes('wan') === false) this.cardOrder.unshift('wan');
+        if(this.cardOrder.includes('recentNetworkEvents') === false) this.cardOrder.unshift('recentNetworkEvents');
+        if(this.cardOrder.includes('recentSystemEvents') === false) this.cardOrder.unshift('recentSystemEvents');
       }
 
       this.$spin(false)
