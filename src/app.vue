@@ -23,6 +23,7 @@
         :key="cardKey"
         :title="getCardTitle(cardKey)"
         :items="getCardItems(cardKey)"
+        @message="messageError"
       ></Card>
     </draggable>
   </div>
@@ -117,6 +118,7 @@ export default {
 
     this.fetchLanData();
     this.fetchWanData();
+
 
     setInterval(() => {
       this.fetchSystemData();
@@ -357,7 +359,13 @@ export default {
         value: event.TEXT,
         render: (item) => `${item.value}`
       })); 
+    },
+
+    messageError(text) {
+      this.$message.error(text);
+
     }
+
   }
 };
 </script>

@@ -12,7 +12,7 @@
     </div>
     <div class="card-content">
       <div class="content">
-        <div v-for="item in items" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id"
+        <div v-for="item in items.slice(0, 4)" v-if="!item.place || (item.place && item.place !== 'head')" :key="item.id"
             :class="{ 'pb-3': true, 'item-row': !item.skip_break }">
           <div v-if="item.type === 'bar'">
             <div class="is-flex is-justify-content-space-between is-align-items-center mb-2">
@@ -49,6 +49,7 @@ export default {
       default: () => []
     }
   },
+  emits: ['message'],
   data(){
     return {
       colors:[
@@ -57,6 +58,16 @@ export default {
       text_colors:[
         'has-text-primary', 'has-text-link', 'has-text-info', 'has-text-success', 'has-text-warning', 'has-text-danger'
       ]
+    }
+  },
+  watch: {
+    items(newItems) {
+      const bodyItems = this.items.filter(item => {
+        return !item.place || item.place !== 'head';
+      });
+      if(bodyItems.length > 4){
+        this.$emit('message', `${this.title}: Card component is designed to display a maximum of 4 items. Extra items will be ignored.`);
+      } 
     }
   },
   methods: {
