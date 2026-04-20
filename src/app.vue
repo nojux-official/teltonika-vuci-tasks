@@ -104,7 +104,7 @@ export default {
   mounted() {
     document.documentElement.setAttribute('lang', 'en');
     document.documentElement.setAttribute('data-theme', 'light');
-    
+
     !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
 
@@ -168,27 +168,38 @@ export default {
       localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
     },
 
-    saveCheckedStates() {
-      const checkedStates = {
-        systemChecked: this.systemChecked,
-        lanChecked: this.lanChecked,
-        wanChecked: this.wanChecked,
-        recentNetworkEventsChecked: this.recentNetworkEventsChecked,
-        recentSystemEventsChecked: this.recentSystemEventsChecked
-      };
-      localStorage.setItem('cardCheckedStates', JSON.stringify(checkedStates));
+
+    async loadCheckedStates() {
+      await this.$uci.load('vuci_overview_task');
+      const systemChecked = await this.$uci.get('vuci_overview_task', 'checked_cards', 'systemChecked');
+      const lanChecked = await this.$uci.get('vuci_overview_task', 'checked_cards', 'lanChecked');
+      const wanChecked = await this.$uci.get('vuci_overview_task', 'checked_cards', 'wanChecked');
+      const recentNetworkEventsChecked = await this.$uci.get('vuci_overview_task', 'checked_cards', 'recentNetworkEventsChecked');
+      const recentSystemEventsChecked = await this.$uci.get('vuci_overview_task', 'checked_cards', 'recentSystemEventsChecked');
+
+      this.systemChecked = systemChecked !== 'false';
+      this.lanChecked = lanChecked !== 'false';
+      this.wanChecked = wanChecked !== 'false';
+      this.recentNetworkEventsChecked = recentNetworkEventsChecked !== 'false';
+      this.recentSystemEventsChecked = recentSystemEventsChecked !== 'false';
     },
 
-    loadCheckedStates() {
-      const saved = localStorage.getItem('cardCheckedStates');
-      if (saved) {
-        const checkedStates = JSON.parse(saved);
-        this.systemChecked = checkedStates.systemChecked;
-        this.lanChecked = checkedStates.lanChecked;
-        this.wanChecked = checkedStates.wanChecked;
-        this.recentNetworkEventsChecked = checkedStates.recentNetworkEventsChecked;
-        this.recentSystemEventsChecked = checkedStates.recentSystemEventsChecked;
-      }
+    async saveCheckedStates() {
+      this.$spin()  
+
+      await this.$uci.load('vuci_overview_task');
+      await this.$uci.add('vuci_overview_task', 'overview', 'checked_cards');
+      await this.$uci.set('vuci_overview_task', 'checked_cards', 'systemChecked', this.systemChecked.toString());  
+      await this.$uci.set('vuci_overview_task', 'checked_cards', 'lanChecked', this.lanChecked.toString());  
+      await this.$uci.set('vuci_overview_task', 'checked_cards', 'wanChecked', this.wanChecked.toString());  
+      await this.$uci.set('vuci_overview_task', 'checked_cards', 'recentNetworkEventsChecked', this.recentNetworkEventsChecked.toString());  
+      await this.$uci.set('vuci_overview_task', 'checked_cards', 'recentSystemEventsChecked', this.recentSystemEventsChecked.toString());  
+      
+
+      await this.$uci.save();
+      await this.$uci.apply();
+
+      this.$spin(false) 
     },
 
    async fetchSystemData() {  
