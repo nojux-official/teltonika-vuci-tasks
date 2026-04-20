@@ -285,9 +285,8 @@ export default {
       { id: 1, type: 'bar', place: 'head', label: 'CPU Usage', value: cpu_percent, render: (item) => `CPU load: (${item.value}%)` },
       { id: 2, type: 'text', label: 'ROUTER UPTIME', value: uptime_format, render: (item) => `${item.value}` },
       { id: 3, type: 'text', label: 'LOCAL DEVICE TIME', value: localtime_format, render: (item) => `${item.value}` },
-      { id: 4, type: 'bar', label: 'MEMORY USAGE', skip_break: true, value: memory_percent, render: (item) => `RAM: ${item.value}%` },
-      { id: 5, type: 'bar', label: '', value: flash_percent, render: (item) => `FLASH: ${item.value}%` },
-      { id: 6, type: 'text', label: 'FIRMWARE VERSION', value: firmware_version, render: (item) => `${item.value}` }
+      { id: 4, type: 'bars', label: 'MEMORY USAGE', bars: [{ label: 'RAM', value: memory_percent }, { label: 'FLASH', value: flash_percent }], render: (item) => `` },
+      { id: 5, type: 'text', label: 'FIRMWARE VERSION', value: firmware_version, render: (item) => `${item.value}` }
     ];
     },
 
