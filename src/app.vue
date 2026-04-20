@@ -2,11 +2,8 @@
   <div class="app">
     
     <Drawer
-      :systemChecked="systemChecked"
-      :lanChecked="lanChecked"
-      :wanChecked="wanChecked"
-      :recentNetworkEventsChecked="recentNetworkEventsChecked"
-      :recentSystemEventsChecked="recentSystemEventsChecked"
+      :checkedCards="checkedCards"
+      :cardOrder="cardOrder"
       @update:systemChecked="systemChecked = $event"
       @update:lanChecked="lanChecked = $event"
       @update:wanChecked="wanChecked = $event"
@@ -76,6 +73,16 @@ export default {
     dragOptions() {
       return {
         animation: 200,
+      };
+    },
+
+    checkedCards() {
+      return {
+        systemChecked: this.systemChecked,
+        lanChecked: this.lanChecked,
+        wanChecked: this.wanChecked,
+        recentNetworkEventsChecked: this.recentNetworkEventsChecked,
+        recentSystemEventsChecked: this.recentSystemEventsChecked
       };
     }
   },
