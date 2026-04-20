@@ -1,0 +1,141 @@
+@startuml
+' Class Diagram Template
+
+class main{
+    -drawer_visible: Boolean
+}
+
+note top of main
+On the RIGHT side of the page, there must be a drawer type element 
+which should be hidden by default and expand when clicked. 
+This drawer should be used to toggle the visibility of the cards. 
+If I change visibility of the card, the changes must be visible on other browsers.
+end note
+
+
+class Drawer{
+    - visible: Boolean
+    'Dummy/span/div
+}
+
+abstract class Card{
+    - title: String
+    'head
+    - content: Component
+    'Dummy/span/div
+    - position: Number
+}
+
+
+note right of Card
+All cards must have a drag'n'drop feature, 
+which would let the user to change the position of the card. 
+end note
+
+note left of Card
+The position must be saved and after page reload, 
+the position of the cards must be in the new order. 
+The changes must be visible on other browsers.
+end note
+
+note top of Card
+You can’t hard code any of the values in the components 
+or code to display some kind of information, 
+everything must be displayed dynamically.
+ You can only create one card component for displaying the data, 
+ but you can use it as many times as needed.
+end note
+
+
+
+class System{
+    - CPU: Number
+    'Status bar
+    - uptime: Time 
+    'Dummy/span/div
+    - local_time: DateTime
+    'Dummy/span/div
+    - memory_usage: Number
+    'Status bar for RAM usage
+    'Status bar for FLASH usage
+    - firmware_version: String
+    'Dummy/span/div
+}
+note left of System
+    Information for the system card
+     must be updated every 5 seconds.
+end note
+
+
+
+
+class LAN{
+    - IP: String
+    'Dummy/span/div
+}
+
+class WAN{
+    - IP: String
+    'Dummy/span/div
+}
+
+class Recent_Networks_Events{
+    -datetime: DateTime
+    'Dummy/span/div
+    -event_description: String
+    'Dummy/span/div
+}
+
+class Recent_System_Events{
+    -datetime: DateTime
+    'Dummy/span/div
+    -event_description: String
+    'Dummy/span/div
+}
+
+' Relationship examples
+' BaseClass <|-- MyClass : extends
+' MyClass --> ServiceImpl : uses
+' ServiceImpl ..|> IService : implements
+
+main --> Card : contains
+main --> Drawer : contains
+
+Card <|.. System
+Card <|.. WAN
+Card <|.. LAN
+Card <|.. Recent_Networks_Events
+Card <|.. Recent_System_Events
+
+
+System --> $System 
+WAN --> $Network
+LAN --> $Network
+Recent_Networks_Events --> $Log
+Recent_System_Events --> $Log
+
+
+
+
+class $RPC{
+    +call(method, params, timeout): Object
+}
+
+class $System{
+    +getInfo(): hostname, model, system, release,kernel, localtime, uptime, memory
+}
+
+class $Network{
+    +load()
+    +getInterface(name: String): String
+    +getIPv4Addrs(mask: String): List<String>
+    +getIPv4Gateway(): String
+    +getStatistics(): Object
+    +getDevice(): Object
+}
+
+class $Log{
+    +get(table: String, limit: Number, order: String): List<Object>
+}
+
+@enduml
