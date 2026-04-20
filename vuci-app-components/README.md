@@ -13,5 +13,17 @@ Make sure that you use vuci frontend framework .
 6. Obtain the ipk file and install on the router.
 
 ## Usage
-Application can be accessed from the drawer under examples -> components if installation performed correctly.
+
+Make sure that `/etc/config/vuci_components_task` exists on the router (can be empty).
+
+Open router configuration page, usually at `http://192.168.1.1`.
+Application can be accessed from the drawer under `examples -> components` if installation performed correctly.
+
+## Screenshots
+
+
+![Interfaces Screenshot](screenshots/interfaces.png)
+
+
+![Interfaces Modal Screenshot](screenshots/modal.png)
 
