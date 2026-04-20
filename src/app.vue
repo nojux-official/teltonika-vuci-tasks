@@ -47,11 +47,6 @@ export default {
     return {
       drag: false,
       cardOrder: [
-        'system',
-        'lan',
-        'wan',
-        'recentNetworkEvents',
-        'recentSystemEvents'
       ],
       systemItems: [
 
@@ -105,10 +100,8 @@ export default {
     document.documentElement.setAttribute('lang', 'en');
     document.documentElement.setAttribute('data-theme', 'light');
 
-    !localStorage.getItem('cardOrder') && localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
-    localStorage.getItem('cardOrder') && (this.cardOrder = JSON.parse(localStorage.getItem('cardOrder')));
-
     this.loadCheckedStates();
+    this.loadCardOrder();
 
     this.fetchSystemData();
 
@@ -165,7 +158,7 @@ export default {
 
     dragEnd() {
       this.drag = false;
-      localStorage.setItem('cardOrder', JSON.stringify(this.cardOrder));
+      this.saveCardOrder();
     },
 
 
@@ -195,6 +188,41 @@ export default {
       await this.$uci.set('vuci_overview_task', 'checked_cards', 'recentNetworkEventsChecked', this.recentNetworkEventsChecked.toString());  
       await this.$uci.set('vuci_overview_task', 'checked_cards', 'recentSystemEventsChecked', this.recentSystemEventsChecked.toString());  
       
+
+      await this.$uci.save();
+      await this.$uci.apply();
+
+      this.$spin(false) 
+    },
+
+    async loadCardOrder() {
+      this.$spin()
+      
+      await this.$uci.load('vuci_overview_task');
+
+      const storedOrder = await this.$uci.get('vuci_overview_task', 'card_order', 'order');
+
+      if (!storedOrder) {
+        this.cardOrder = [
+          'system',
+          'lan',
+          'wan',
+          'recentNetworkEvents',
+          'recentSystemEvents',
+        ];
+      } else {
+        this.cardOrder = storedOrder;
+      }
+
+      this.$spin(false)
+      
+    },
+    async saveCardOrder() {
+      this.$spin()  
+
+      await this.$uci.load('vuci_overview_task');
+      await this.$uci.add('vuci_overview_task', 'overview', 'card_order');
+      await this.$uci.set('vuci_overview_task', 'card_order', 'order', this.cardOrder);  
 
       await this.$uci.save();
       await this.$uci.apply();
