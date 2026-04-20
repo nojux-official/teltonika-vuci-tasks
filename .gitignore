@@ -33,9 +33,7 @@ pnpm-debug.log*
 babel.config.js
 package.json
 package-lock.json
-README.md
 vue.config.js
 
-*.png
 install.sh
 build-app/vuci-tasks
