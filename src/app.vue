@@ -332,7 +332,7 @@ export default {
     async fetchNetworkEvents(){
       const events = await this.$log.get({
         table: 'NETWORK',
-        limit: 5,
+        limit: 4,
         order: 'DESC'
       })
 
@@ -348,7 +348,7 @@ export default {
     async fetchSystemEvents(){
       const events = await this.$log.get({   
         table: 'SYSTEM',   
-        limit: 5,   
+        limit: 4,   
       })
 
       console.log('Fetched system events:', events);
