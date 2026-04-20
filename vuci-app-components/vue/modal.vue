@@ -45,7 +45,6 @@ export default {
         this.$uci.set('vuci_components_task', id, 'gateway', undefined)
         this.$uci.set('vuci_components_task', id, 'dns', [])
       }else{
-        this.$uci.reset()
       }
       
     },
